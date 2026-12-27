@@ -1,7 +1,7 @@
 {
   "code": 1,
-  "game": 8,
-  "loud": 8,
-  "name": "1.7",
-  "notes": "Put two of the same side by side and choose if there is a road between them, so you can make lakes, fields and big parks. Cars now drive all over your city."
+  "game": 9,
+  "loud": 9,
+  "name": "1.8",
+  "notes": "Planes now always fly to something in your way, like barriers, boxes and mud. You can turn the cars on or off in settings."
 }
