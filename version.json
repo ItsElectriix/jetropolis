@@ -1,7 +1,7 @@
 {
   "code": 1,
-  "game": 7,
-  "loud": 7,
-  "name": "1.6",
-  "notes": "New in the building list: free plain land like grass, water and sand, and a Plants group with flowers, trees, ponds and more. Changing a building or its colours now costs the stars that building needs."
+  "game": 8,
+  "loud": 8,
+  "name": "1.7",
+  "notes": "Put two of the same side by side and choose if there is a road between them, so you can make lakes, fields and big parks. Cars now drive all over your city."
 }

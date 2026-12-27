@@ -43,19 +43,18 @@ button:disabled{opacity:.5;cursor:default}
 .foot .big{flex:1.5;min-height:58px;font-size:20px;border-radius:19px;box-shadow:none}.foot .big.alt{flex:1;font-size:18px;background:#eef1f3;box-shadow:none}
 .pop{animation:pop .7s cubic-bezier(.2,.9,.3,1);transform-origin:0 36px}@keyframes pop{0%{transform:translateY(-46px) scale(.9);opacity:0}70%{transform:translateY(2px) scale(1.02,.98);opacity:1}}
 .spin{animation:spin 26s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
-.drive{animation:drive 11s linear infinite}@keyframes drive{0%{transform:translate(0,0);opacity:0}6%,92%{opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.car{pointer-events:none}
 .fly{animation:fly 19s linear infinite}.fly.two{animation-duration:27s;animation-delay:7s}@keyframes fly{0%{opacity:0}5%,40%{opacity:1}45%,to{transform:translate(760px,439px);opacity:0}}.fly{opacity:0}
 .ship{animation:ship 80s linear infinite}@keyframes ship{to{transform:translateX(860px)}}
 #city.edit .name{visibility:hidden}
 #city #scene{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}#world.glide{transition:transform .6s cubic-bezier(.25,.8,.3,1)}#world.hold{will-change:transform}
 #world svg{position:absolute;overflow:visible;display:block}#stars{position:absolute;inset:0;width:100%;height:100%}
-.ar:not(.live) *{animation:none!important}.ar:not(.live) .drive{display:none}
+.ar:not(.live) *{animation:none!important}
 .rise{animation:rise 1.1s cubic-bezier(.2,1.1,.4,1)}@keyframes rise{from{transform:translateY(120px);opacity:0}}
 .name{pointer-events:none}.name button{pointer-events:auto}
 .zoom{position:absolute;right:14px;bottom:104px;display:grid;gap:8px}.zoom .ic svg{width:22px;height:22px}.zoom .ic{box-shadow:0 3px 12px #17143f4d}#city.edit .zoom{display:none}
 .foot .sq{flex:none;width:58px;height:58px;border-radius:19px;background:#eef1f3;display:grid;place-items:center}.foot .sq svg{width:27px;height:27px}
-.drive.b{animation-direction:reverse;animation-delay:-2s}
 .bob{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
 </style>
 <section id="city" aria-label="Your city">
@@ -225,7 +224,7 @@ body{background:#120f33}
 .snow{background:#fff;border-radius:50%;box-shadow:0 0 3px #8db8dd}.petal{background:#ff9dbd;border-radius:90% 10%}.leaf{width:12px;height:12px;background:#d9571f;border-radius:90% 8%}.leaf:nth-child(3n){background:#f0a22c}
 .name{margin:2px 12px 0;padding:5px 14px 8px!important;background:#ffffffd9;border-radius:20px}.night .name{background:#17143fd9}
 .set.three{grid-template-columns:repeat(3,minmax(0,1fr))}.nm{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:8px}.nm input{margin:0!important}.face .who{height:min(200px,20vh)!important}.bst{flex-wrap:wrap}@media(max-height:680px){.mt{display:none}.sty svg{height:46px}}
-.prize+.keep{margin:0 0 10px}.more{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.more button{background:#efeefa;border-radius:18px;padding:9px 2px 6px;display:grid;justify-items:center;gap:1px;line-height:1.1}.more b{font-size:27px;font-weight:900}.more small{font-size:14px;font-weight:600;opacity:.8}.more span{display:flex;align-items:center;justify-content:center;gap:3px;width:calc(100% - 8px);margin-top:6px;min-height:34px;border-radius:12px;background:linear-gradient(#ff7a2b,#f0301a);color:#fff;font-weight:800;font-size:16px}.more img{width:17px;height:17px}.more button:disabled{opacity:1}.more button:disabled b,.more button:disabled small{opacity:.45}.more button:disabled span{background:#d6dce1;color:#4c5863}
+.pal[hidden],#tRoad[hidden]{display:none}#tRoad{display:flex;align-items:center;gap:6px;margin:0 0 9px;padding:4px 4px 4px 14px;border-radius:16px;background:#eef1f3;text-align:left}#tRoad b{flex:1;font-size:15px;font-weight:600;line-height:1.2}#tRoad button{min-width:58px;min-height:40px;border-radius:13px;font-weight:700;font-size:16px}#tRoad [aria-pressed=true]{background:var(--ink);color:#fff}.prize+.keep{margin:0 0 10px}.more{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.more button{background:#efeefa;border-radius:18px;padding:9px 2px 6px;display:grid;justify-items:center;gap:1px;line-height:1.1}.more b{font-size:27px;font-weight:900}.more small{font-size:14px;font-weight:600;opacity:.8}.more span{display:flex;align-items:center;justify-content:center;gap:3px;width:calc(100% - 8px);margin-top:6px;min-height:34px;border-radius:12px;background:linear-gradient(#ff7a2b,#f0301a);color:#fff;font-weight:800;font-size:16px}.more img{width:17px;height:17px}.more button:disabled{opacity:1}.more button:disabled b,.more button:disabled small{opacity:.45}.more button:disabled span{background:#d6dce1;color:#4c5863}
 /* one bar across the top of a level, one across the bottom */
 body{overscroll-behavior:none;touch-action:manipulation}
 .hud{margin:10px 10px 4px;padding:7px;gap:6px;background:var(--ink);border-radius:26px;box-shadow:0 10px 26px #17143f4d}
@@ -545,7 +544,7 @@ grass:c=>(TH===3?edge('#b4d3a2')+[[16,44,13],[-26,30,11],[22,24,10],[-8,58,10],[
 earth:c=>edge('#c4ab8a')+el(-24,42,7,3.500,'#a58a68')+el(26,30,9,4,'#ab906e')+el(4,56,6,2.600,'#b0956f')+el(-4,20,8,3,'#cfb898'),
 sand:c=>edge('#efdca6')+[[18,18],[46,16],[30,38],[56,44],[20,58]].map(([x,y])=>{const[a,b]=at(x,y);return pa(`M${a-9} ${b}q4.500-3.500 9 0t9 0`,'none','stroke="#d3b877" stroke-width="1.500" stroke-linecap="round"')}).join(''),
 paved:c=>edge('#d3d6da')+[0,1,2,3].map(i=>[0,1,2,3].map(j=>flat(4.500+i*16.200,4.500+j*16.200,14.600,14.600,(i+j)%2?'#e9ebee':'#dfe2e6')).join('')).join(''),
-water:c=>edge('#3f93b8')+flat(4,5,64,63,'#5db4d3')+[[16,18],[44,14],[30,34],[58,36],[18,54],[46,58]].map(q=>wave(...q)).join(''),
+water:c=>edge('#5db4d3')+[[16,18],[44,14],[30,34],[58,36],[18,54],[46,58]].map(q=>wave(...q)).join(''),
 flowers:c=>lawn('#94c276')+[[6,8],[40,8],[6,42],[40,42]].map(([x,y],k)=>bed(x,y,26,22,[0,1,2].map(j=>[0,1,2,3].map(i=>bud(x+4+i*6,y+5+j*6,k%3?c[1]:(k?'#fff':'#ffd34d'),7)).join('')).join(''))).join(''),
 wild:c=>lawn('#8fbf6c')+Array.from({length:38},(_,i)=>[6+(i*23)%61,6+(i*i*7+i*11)%59,i]).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(([x,y,i])=>i%4?bud(x,y,['#ef4f6b','#ffd34d','#ffffff','#8b6cf0','#ff8b3d'][i%5],5+i%4):tuft(x,y)).join(''),
 trees:c=>lawn('#86b46a')+[[14,12,1],[40,10,1.150],[62,16,.9],[24,28,1.200,1],[50,32,1],[10,44,.9],[34,48,1.100],[62,50,1.150,1],[20,64,1],[48,66,.95]].map(([x,y,k,u])=>tree(x,y,k,0,u?'gu':'gt')).join(''),
@@ -619,23 +618,32 @@ function backdrop(home){setSeason();const W=THEMES[TH],k=season(),Z=SEASONS[k],c
   +(Z.fall==='bird'?[0,1,2].map(i=>`<svg class="bd" style="top:${13+i*4}%;animation-delay:${-i*1.3-4}s" viewBox="0 0 30 12"><path d="M1 9q7-9 14 0 7-9 14 0" fill="none" stroke="#24507a" stroke-width="2.400" stroke-linecap="round"/></svg>`).join(''):Z.fall?Array.from({length:Z.fall==='snow'?26:16},(_,i)=>`<i class="fl ${Z.fall}" style="left:${(i*37+11)%100}%;animation-duration:${7+(i*5)%8}s;animation-delay:${-((i*3.7)%13)}s;--d:${(i%2?1:-1)*(18+(i*7)%40)}px;--z:${.7+(i%4)*.2}"></i>`).join(''):'')}
 const LAYER=(h,o='')=>`<svg class="ar live" style="${o}" width="1" height="1" viewBox="0 0 1 1">${h}</svg>`;
 /* shadow, land, roads and the places you could buy */
+/* JOIN: roads the player took away, kept by the plot on the near side ("x,y" then e for its right side, s for its left side). They only count while both plots match */
+let JOIN={},LOOK=k=>OWN[k];
+const sides=k=>{const[x,y]=xy(k);return[[k+'e',x+1+','+y],[x-1+','+y+'e',x-1+','+y],[k+'s',x+','+(y+1)],[x+','+(y-1)+'s',x+','+(y-1)]]};
+const joined=(x,y,d)=>{if(!JOIN[x+','+y+d])return false;const a=LOOK(x+','+y),b=LOOK(d==='e'?x+1+','+y:x+','+(y+1));return!!a&&!!b&&a.t===b.t};
+const roadV=(i,j)=>mine(i-1,j)&&mine(i,j)&&!joined(i-1,j,'e'),roadH=(i,j)=>mine(i,j-1)&&mine(i,j)&&!joined(i,j-1,'s');
+const baseOf=v=>(D[v.t](STY[v.s][1]).match(/fill="(#[0-9a-f]{3,6})"/)||[0,'#ded9cf'])[1];
+/* fills the gap where a road was, so two matching plots become one */
+const patch=(v,x,y,w,d)=>flat(x,y,w,d,baseOf(v))+(v.t==='paved'?Array.from({length:Math.round(w/16)*Math.round(d/16)},(_,i)=>{const n=Math.round(w/16),a=w/n,b=d/Math.round(d/16);return flat(x+(i%n)*a+.8,y+(i/n|0)*b+.8,a-1.600,b-1.600,(i+(i/n|0))%2?'#e9ebee':'#dfe2e6')}).join(''):v.t==='water'?[.3,.75].map(q=>{const[a,b]=P3(x+w*q,y+d*(1.050-q)).split(' ').map(Number);return pa(`M${a-7} ${b}q3.500-3 7 0t7 0`,'none','stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".55"')}).join(''):'');
 function ground(edit){const L=THEMES[TH].land,K=Object.keys(OWN).sort(byRow);let h='';
  for(const k of K){const[x,y]=xy(k).map(v=>v*CELL);h+=pg([[x-8,y-8,-26],[x+CELL+8,y-8,-26],[x+CELL+8,y+CELL+8,-26],[x-8,y+CELL+8,-26]],'#1a2430','opacity=".13"')}
  if(!edit)for(const k of around()){const[x,y]=xy(k).map(v=>v*CELL);h+=`<g class="slot" data-buy="${k}" role="button" tabindex="0" aria-label="Land you can buy">${flat(x+5,y+5,82,82,'#fff',0,'opacity=".3"')}${flat(x+5,y+5,82,82,'none',0,'stroke="#fff" stroke-width="2.500" stroke-dasharray="8 7"')}<g transform="translate(${P3(x+46,y+46).replace(' ',',')})">${ci(0,0,12,'#17143f','opacity=".72"')}${pa('M0-6V6M-6 0H6','none','stroke="#fff" stroke-width="3" stroke-linecap="round"')}</g></g>`}
- let marks='';
+ let marks='',mid='';
  for(const k of K){const[cx,cy]=xy(k),x=cx*CELL,y=cy*CELL,W=mine(cx-1,cy),N=mine(cx,cy-1),E=mine(cx+1,cy),Q=mine(cx,cy+1);
   h+=(Q?'':FL(x,y+CELL,-12,r(0,-12,CELL,12,'#a58f77')))+(E?'':FR(x+CELL,y+CELL,-12,r(0,-12,CELL,12,shade('#a58f77',-.25))))+flat(x-.3,y-.3,CELL+.6,CELL+.6,'#565f69')+flat(x+9,y+9,74,74,L)
    +(W?'':flat(x,y,4,CELL,L))+(N?'':flat(x,y,CELL,4,L))+(E?'':flat(x+CELL-4,y,4,CELL,L))+(Q?'':flat(x,y+CELL-4,CELL,4,L));
   const z=(a,b,c,d,v)=>`<path d="M${P3(a,b)}L${P3(c,d)}" stroke="${v?'#f3f1ea':'#d9dfe6'}" ${v?'stroke-width="4.500" stroke-dasharray="2.400 2.100"':'stroke-width="1.300" stroke-dasharray="7 6"'}/>`;
-  if(W)marks+=z(x,y+20,x,y+74)+z(x-9,y+13,x+9,y+13,1)+z(x-9,y+79,x+9,y+79,1);if(N)marks+=z(x+20,y,x+74,y)+z(x+13,y-9,x+13,y+9,1)+z(x+79,y-9,x+79,y+9,1)}
- return`<svg width="1" height="1" viewBox="0 0 1 1">${h}<g fill="none">${marks}</g></svg>`}
+  /* taken away roads, and the crossing in the middle when all four plots match */
+  if(W&&joined(cx-1,cy,'e'))marks+=flat(x-9.500,y+9,19,74,L)+patch(LOOK(k),x-13.500,y+13,27,66);
+  if(N&&joined(cx,cy-1,'s'))marks+=flat(x+9,y-9.500,74,19,L)+patch(LOOK(k),x+13,y-13.500,66,27);
+  if(W&&N&&joined(cx-1,cy,'e')&&joined(cx,cy-1,'s')&&joined(cx-1,cy-1,'e')&&joined(cx-1,cy-1,'s'))mid+=patch(LOOK(k),x-13.500,y-13.500,27,27);
+  if(roadV(cx,cy))marks+=z(x,y+20,x,y+74)+z(x-9,y+13,x+9,y+13,1)+z(x-9,y+79,x+9,y+79,1);if(roadH(cx,cy))marks+=z(x+20,y,x+74,y)+z(x+13,y-9,x+13,y+9,1)+z(x+79,y-9,x+79,y+9,1)}
+ return`<svg width="1" height="1" viewBox="0 0 1 1">${h}<g fill="none">${marks}${mid}</g></svg>`}
 /* one plot: its building, or bare earth */
 function lot(k,v,o={}){const[a,b]=spot(k),name=v?NM[v.t][0]:'Empty plot';
- return`<svg class="ar${o.live?' live':''}" style="left:${a.toFixed(1)}px;top:${b.toFixed(1)}px" width="1" height="1" viewBox="0 0 1 1"><g class="slot" data-k="${k}" role="button" tabindex="0" aria-label="${name}"><g transform="translate(${P3(10,10).replace(' ',',')})"><g class="${o.rise?'rise':''}">${v?`<g class="${o.pop?'pop':''}">${D[v.t](STY[v.s][1])}</g>`:flat(3,3,66,66,'#c4ab8a')+flat(9,9,54,54,'none',0,'stroke="#fff" stroke-width="1.500" stroke-dasharray="6 5" opacity=".8"')+el(-24,42,7,3.500,'#a58a68')+el(26,30,9,4,'#ab906e')}</g></g></g></svg>`}
-/* cars on the longest stretch of a road between two rows */
-function traffic(y){let best=null,run=0;const xs=Object.keys(OWN).map(k=>xy(k)[0]),a=Math.min(...xs),b=Math.max(...xs)+1;for(let x=a;x<=b;x++){if(mine(x,y)&&mine(x,y-1))run++;else{if(run>1&&(!best||run>best[1]))best=[x-run,run];run=0}}
- if(!best)return'';const[x,n]=best,d=n*CELL-18,v=`--dx:${(d*.866).toFixed(0)}px;--dy:${(d*.5).toFixed(0)}px;animation-duration:${(n*3.4).toFixed(1)}s`,H=['#ef3d2e','#2869ee','#1ea65a','#f4f6f8'][((y%4)+4)%4];
- return LAYER(`<g class="drive" style="${v}">${car(H,x*CELL,y*CELL+1,0)}</g><g class="drive b" style="${v}">${car('#f1c04f',x*CELL,y*CELL-9,0)}</g>`,'pointer-events:none')}
+ return`<svg class="ar${o.live?' live':''}" style="left:${a.toFixed(1)}px;top:${b.toFixed(1)}px;z-index:${depth(...xy(k))}" width="1" height="1" viewBox="0 0 1 1"><g class="slot" data-k="${k}" role="button" tabindex="0" aria-label="${name}"><g transform="translate(${P3(10,10).replace(' ',',')})"><g class="${o.rise?'rise':''}">${v?`<g class="${o.pop?'pop':''}">${D[v.t](STY[v.s][1])}</g>`:flat(3,3,66,66,'#c4ab8a')+flat(9,9,54,54,'none',0,'stroke="#fff" stroke-width="1.500" stroke-dasharray="6 5" opacity=".8"')+el(-24,42,7,3.500,'#a58a68')+el(26,30,9,4,'#ab906e')}</g></g></g></svg>`}
+const depth=(x,y)=>1000+2*(x+y);
 /* pieces: soft light from the top left, no outlines */
 const G=(id,a,b,v)=>`<linearGradient id="${id}" x1="${v?0:.1}" y1="0" x2="${v?0:.8}" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const RG=(id,a,b,c)=>`<radialGradient id="${id}" cx=".34" cy=".26" r=".85"><stop stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
@@ -772,7 +780,7 @@ const URLS={},I=k=>URLS[k]||(URLS[k]=U(ART[k])),src=k=>I(k).slice(5,-2);
 {
 const $=i=>document.getElementById(i),KEY='skyline-swap-v1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TOOLS={ball:['Wrecking ball','Clears one tile',200],roll:['Roller','Clears a row',300],crane:['Crane','Clears a column',300],mix:['Shuffle','Mixes up the tiles',150]};
-const fresh=()=>({lv:1,stars:0,coins:500,plots:Object.fromEntries(['0,0','1,0','2,0','0,1','1,1','2,1'].map(k=>[k,null])),f:'1,0',land:0,tools:{ball:2,roll:1,crane:1,mix:1},streak:0,snd:1,play:null,name:'',setup:0,col:0,own:[],boost:{p:1,h:1,b:0,g:0,x1:0,x3:0,x5:0,x10:0},pass:0,paid:[],tiles:TILES.map(t=>({...t})),pics:0,me:null});
+const fresh=()=>({lv:1,stars:0,coins:500,plots:Object.fromEntries(['0,0','1,0','2,0','0,1','1,1','2,1'].map(k=>[k,null])),f:'1,0',land:0,tools:{ball:2,roll:1,crane:1,mix:1},streak:0,snd:1,play:null,name:'',setup:0,col:0,join:{},own:[],boost:{p:1,h:1,b:0,g:0,x1:0,x3:0,x5:0,x10:0},pass:0,paid:[],tiles:TILES.map(t=>({...t})),pics:0,me:null});
 let S=fresh(),E=null,L=null,mv=0,busy=false,fast=1.28,sel=-1,tool=null,hintT=0,run=0,els=new Map(),bx=new Map(),md=new Map(),cur=-1,held=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const wait=ms=>new Promise(f=>setTimeout(f,ms*fast*(calm?.5:1)));
@@ -840,13 +848,13 @@ function advice(){const e=empties();
  const k=e[0],have=new Set(Object.values(S.plots).filter(Boolean).map(v=>v.t)),can=q=>S.pass||STAR[q]<=S.stars,sug=suggest(k),fresh=Object.keys(NM).filter(q=>STAR[q]&&can(q)&&!have.has(q));
  const t=can(sug)&&!have.has(sug)?sug:fresh.length?fresh[(S.stars*7+e.length*3)%fresh.length]:'park';
  return[`${S.stars?`We have ${S.stars} star${S.stars===1?'':'s'}.`:'We have a build pass.'} How about building the ${NM[t][0].toLowerCase()}?`,{act:['Show me',()=>task(k,{t,c:S.col})]}]}
-const CHAT=()=>[`${S.name} is looking better every day.`,'Tap any building to change it.','Match five in a row to make a city globe. I love those!','You can swap two power-ups together. Boom!',`I'm really glad you're here.`,'Drag the map to look around our city.','Tap a dashed space next to our city to buy more land.','Every fifth level, I find us an extra star.'];
+const CHAT=()=>[`${S.name} is looking better every day.`,'Tap any building to change it.','Put two of the same side by side and you can take away the road between them.','Match five in a row to make a city globe. I love those!','You can swap two power-ups together. Boom!',`I'm really glad you're here.`,'Drag the map to look around our city.','Tap a dashed space next to our city to buy more land.','Every fifth level, I find us an extra star.'];
 let chatN=0;
 function helper(o){if(!S.me||!S.setup||o.edit)return;const[t,x]=advice();if(o.hello){say(`Hi, I'm ${S.me.n}! Let's build ${S.name} together.`,{mood:'grin'});palT&&clearTimeout(palT);palT=setTimeout(()=>say(t,x),3800);lastSaid=t;return}
  if(t!==lastSaid){lastSaid=t;say(t,x)}else if(!$('palB').firstChild)say('')}
 /* the helper puts up scaffolding and hammers away before the building drops in */
 function site(k,name){if(calm){say(`${name} done!`,{mood:'grin'});return}const[ox,oy]=spot(k),[X,Y]=P3(46,46).split(' ').map(Number),W=$('world'),e=document.createElement('div');W.classList.add('work');
- e.innerHTML=`<svg class="ar live" style="z-index:5;left:${ox}px;top:${oy}px" width="1" height="1" viewBox="0 0 1 1"><g transform="translate(${X} ${Y})">${pa('M-44 0V-58M0 24V-34M44 0V-58M-44-58L0-34 44-58M-44-30L0-6 44-30M-44 0L0 24 44 0M-44-58L0-6M44-58L0-6','none','stroke="#d99a4c" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"')}<g transform="translate(-26 16)">${worker(S.me)}</g>${[[-14,14],[16,16],[2,22],[34,4]].map(([a,b],k)=>`<g class="dust" style="animation-delay:${k*.16}s">${ci(a,b,7,'#fff','opacity=".8"')}</g>`).join('')}</g></svg>`;W.append(e);
+ e.innerHTML=`<svg class="ar live" style="z-index:3001;left:${ox}px;top:${oy}px" width="1" height="1" viewBox="0 0 1 1"><g transform="translate(${X} ${Y})">${pa('M-44 0V-58M0 24V-34M44 0V-58M-44-58L0-34 44-58M-44-30L0-6 44-30M-44 0L0 24 44 0M-44-58L0-6M44-58L0-6','none','stroke="#d99a4c" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"')}<g transform="translate(-26 16)">${worker(S.me)}</g>${[[-14,14],[16,16],[2,22],[34,4]].map(([a,b],k)=>`<g class="dust" style="animation-delay:${k*.16}s">${ci(a,b,7,'#fff','opacity=".8"')}</g>`).join('')}</g></svg>`;W.append(e);
  const me=run;for(let k=0;k<5;k++)setTimeout(()=>{if(me===run)tone(k%2?520:410,.07,'square',.06)},k*300);
  say(`Leave it to me!`,{mood:'grin'});setTimeout(()=>{e.remove();if(me!==run)return;say(`Ta-da! The ${name.toLowerCase()} look${/s$/.test(name)?'':'s'} brilliant.`,{mood:'grin'});clearTimeout(palT);palT=setTimeout(()=>{if(me===run&&$('dlg').hidden){const[t,x]=advice();lastSaid=t;say(t,x)}},3600)},1500);setTimeout(()=>W.classList.remove('work'),2300)}
 $('bubX').onclick=()=>{clearTimeout(palT);$('bub').hidden=true;$('palB').innerHTML=bust(S.me)};
@@ -870,14 +878,43 @@ const empties=()=>Object.keys(S.plots).filter(k=>!S.plots[k]).sort(byRow),built=
 /* each plot costs a little more than the last */
 const price=()=>Math.min(800,150+25*S.land);
 let shown=[],cam={x:0,y:0,k:1},camOn='';
+/* traffic: cars drive on the left, pick a way at each junction, wait for the car in front, and turn round where a road ends */
+let cars=[],carT=0,carOn=0;
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]],LANE=[[0,-4.700],[4.700,0],[0,4.700],[-4.700,0]];
+const open=(i,j,d)=>d===0?roadH(i,j):d===1?roadV(i,j):d===2?roadH(i-1,j):roadV(i,j-1);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const carAt=c=>[c.i*CELL+DIR[c.d][0]*c.t+LANE[c.d][0],c.j*CELL+DIR[c.d][1]*c.t+LANE[c.d][1]];
+function carNext(c){const i=c.i+DIR[c.d][0],j=c.j+DIR[c.d][1],w=[0,1,3].map(q=>(c.d+q)%4).filter(d=>open(i,j,d));
+ /* the least used way first, so cars spread out over the whole city */
+ if(!w.length)return-1;const busy=d=>cars.filter(o=>o!==c&&((o.i===i&&o.j===j&&o.d===d)||(o.i===i+DIR[d][0]&&o.j===j+DIR[d][1]&&o.d===(d+2)%4))).length;
+ return w.map(d=>[busy(d)+Math.random()*1.400,d]).sort((a,b)=>a[0]-b[0])[0][1]}
+function placeCar(c){const[x,y]=carAt(c),[X,Y]=P3(x,y).split(' '),a=c.d%2,h=c.d===0||c.d===2,z=h?depth(Math.floor(x/CELL),c.j)-1:depth(c.i,Math.floor(y/CELL))-1,left=c.n<0?CELL-9-c.t:99,o=Math.max(0,Math.min(1,left/14,c.born?(c.t-9)/14:1));
+ c.e.style.transform=`translate(${X}px,${Y}px)`;if(c.z!==z)c.e.style.zIndex=c.z=z;if(c.o!==o)c.e.style.opacity=c.o=o;if(c.a!==a){c.a=a;c.e.firstChild.style.display=a?'none':'';c.e.lastChild.style.display=a?'':'none'}}
+/* one car for every two or so stretches of road, spread evenly */
+function setCars(){const R=[];for(const k in OWN){const[x,y]=xy(k);if(roadH(x,y))R.push([x,y,0]);if(roadV(x,y))R.push([x,y,1])}R.sort((a,b)=>a[0]+a[1]-b[0]-b[1]||a[0]-b[0]);
+ const N=R.length?Math.min(40,Math.max(2,Math.round(R.length*.55))):0,W=$('world');while(cars.length>N)cars.pop().e.remove();
+ const put=(c,q)=>{const[i,j,d]=R[q%R.length],back=q%2;Object.assign(c,back?{i:i+DIR[d][0],j:j+DIR[d][1],d:d+2}:{i,j,d},{t:20+(q*17)%46,born:0,wait:0});c.n=carNext(c)};
+ while(cars.length<N){const n=cars.length,e=document.createElementNS('http://www.w3.org/2000/svg','svg'),h=['#ef3d2e','#f1c04f','#2869ee','#f4f6f8','#1ea65a','#8b3ff0','#ff7a1f','#2f3b4d'][n%8];
+  e.setAttribute('class','car');e.setAttribute('width',1);e.setAttribute('height',1);e.setAttribute('viewBox','0 0 1 1');e.innerHTML=`<g>${car(h,-8.500,-4,0)}</g><g>${car(h,-4,-8.500,1)}</g>`;const c={e,v:25+(n*7)%11};cars.push(c);put(c,Math.floor(n*R.length/N))}
+ cars.forEach((c,n)=>{if(!open(c.i,c.j,c.d))put(c,Math.floor(n*R.length/N));else if(c.n>=0&&!open(c.i+DIR[c.d][0],c.j+DIR[c.d][1],c.n)||c.n<0)c.n=carNext(c);if(c.e.parentNode!==W)W.append(c.e);placeCar(c)});
+ if(!carOn&&!calm&&N){carOn=1;carT=0;requestAnimationFrame(drive)}}
+function drive(now){if($('city').hidden||calm){carOn=0;return}requestAnimationFrame(drive);if(now-carT<30)return;const dt=Math.min(.08,(now-(carT||now))/1000);carT=now;if($('world').classList.contains('hold'))return;
+ const P=cars.map(carAt);
+ cars.forEach((c,m)=>{const D0=DIR[c.d],p=P[m],end=c.n<0?CELL-9:CELL+dot(LANE[c.n],D0),stop=CELL-17;let go=c.v*dt;
+  /* keep a gap behind the car in front, and let a car already in the junction finish */
+  for(let k=0;k<cars.length;k++)if(k!==m){const q=[P[k][0]-p[0],P[k][1]-p[1]],f=dot(q,D0),s=Math.abs(q[0]*D0[1]-q[1]*D0[0]);if(cars[k].d===c.d&&s<3&&f>0&&f<25){go=0;break}
+   if(c.n>=0&&c.t<=stop&&c.t+go>stop-1){const jx=(c.i+D0[0])*CELL,jy=(c.j+D0[1])*CELL;if(Math.abs(P[k][0]-jx)<13&&Math.abs(P[k][1]-jy)<13){go=0;break}}}
+  if(go)c.wait=0;else if((c.wait+=dt)>2.500)go=c.v*dt;
+  c.t+=go;if(c.t>=end){const i=c.i+D0[0],j=c.j+D0[1];if(c.n<0){c.i=i;c.j=j;c.d=(c.d+2)%4;c.t=9;c.born=1}else{const over=c.t-end,from=LANE[c.d],was=c.d;c.i=i;c.j=j;c.d=c.n;c.t=(was===c.n?end-CELL:dot(from,DIR[c.n]))+over;c.born=0}c.n=carNext(c)}
+  P[m]=carAt(c);placeCar(c)})}
 /* only the pieces that changed are drawn again */
-function draw(o={}){OWN=S.plots;const W=$('world');backdrop(1);
- const K=Object.keys(OWN).sort(byRow),[fx,fy]=xy(S.f),near=k=>{const[x,y]=xy(k);return Math.abs(x-fx)+Math.abs(y-fy)<4},parts=[ground(o.edit)];let row=null;
- for(const k of K){const y=xy(k)[1];if(y!==row){row=y;parts.push(traffic(y)||'<svg></svg>')}parts.push(lot(k,o.k===k?o.v:OWN[k],{pop:o.pop===k,rise:o.rise===k,live:near(k)}))}
- parts.push(LAYER(o.edit?'':K.filter(k=>!OWN[k]).map(k=>{const[a,b]=spot(k);return`<g class="slot" data-k="${k}" transform="translate(${a.toFixed(1)} ${b.toFixed(1)})">${pin(46,46)}</g>`}).join(''),'z-index:2'));
- const[a,b]=middle();parts.push(o.edit?'<svg></svg>':LAYER(`<g transform="translate(${(a-40).toFixed(0)} ${(b-90).toFixed(0)})">${flyer}</g>`,'pointer-events:none;z-index:2'));
+function draw(o={}){OWN=S.plots;JOIN=o.join||S.join;LOOK=k=>o.k===k?o.v:OWN[k];const W=$('world');backdrop(1);
+ const K=Object.keys(OWN).sort(byRow),[fx,fy]=xy(S.f),near=k=>{const[x,y]=xy(k);return Math.abs(x-fx)+Math.abs(y-fy)<4},parts=[ground(o.edit)];
+ for(const k of K)parts.push(lot(k,o.k===k?o.v:OWN[k],{pop:o.pop===k,rise:o.rise===k,live:near(k)}));
+ parts.push(LAYER(o.edit?'':K.filter(k=>!OWN[k]).map(k=>{const[a,b]=spot(k);return`<g class="slot" data-k="${k}" transform="translate(${a.toFixed(1)} ${b.toFixed(1)})">${pin(46,46)}</g>`}).join(''),'z-index:3000'));
+ const[a,b]=middle();parts.push(o.edit?'<svg></svg>':LAYER(`<g transform="translate(${(a-40).toFixed(0)} ${(b-90).toFixed(0)})">${flyer}</g>`,'pointer-events:none;z-index:3000'));
  if(shown.length!==parts.length){W.innerHTML=parts.join('');shown=parts}
- else parts.forEach((p,i)=>{if(p!==shown[i]){W.children[i].outerHTML=p;shown[i]=p}})}
+ else parts.forEach((p,i)=>{if(p!==shown[i]){W.children[i].outerHTML=p;shown[i]=p}});setCars()}
 const middle=()=>{const[a,b,c,e]=span(Object.keys(OWN));return[(a+b)/2,(c+e)/2]};
 const span=K=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const k of K){const[x,y]=spot(k);a=Math.min(a,x-80);b=Math.max(b,x+80);c=Math.min(c,y);e=Math.max(e,y+CELL)}return[a,b,c,e]};
 const V0=()=>{const e=$('scene');return[e.clientWidth||360,e.clientHeight||640]};
@@ -921,17 +958,19 @@ function task(k0,keepPick){const v=S.plots[k0],sug=suggest(k0);S.f=k0;
  /* a different building, or the same one in another colour, costs its full stars */
  const same=()=>!!v&&t===v.t&&(c===v.s||PLAIN.includes(t)),owe=()=>same()?0:STAR[t];
  let t=keepPick?keepPick.t:v?v.t:sug,c=keepPick?keepPick.c:v?v.s:S.col;const lockS=()=>!PLAIN.includes(t)&&STY[c][2]&&!has('s:'+c);
- const finish=pass=>{const w=pass?0:owe();if(w>S.stars||(pass&&(!S.pass||lockS())))return;if(pass)S.pass--;S.stars-=w;S.plots[k0]={t,s:c,p:STAR[t]};shut();lastSaid=advice()[0];city({pop:k0});if(STAR[t])site(k0,NM[t][0]);setTimeout(()=>tune([392,523,659,784]),calm||!STAR[t]?0:1500);};
+ const finish=pass=>{const w=pass?0:owe();if(w>S.stars||(pass&&(!S.pass||lockS())))return;if(pass)S.pass--;S.stars-=w;S.plots[k0]={t,s:c,p:STAR[t]};S.join=joins();shut();lastSaid=advice()[0];city({pop:k0});if(STAR[t])site(k0,NM[t][0]);setTimeout(()=>tune([392,523,659,784]),calm||!STAR[t]?0:1500);};
+ const match=()=>sides(k0).filter(([,n])=>S.plots[n]&&S.plots[n].t===t);let off=!!v&&match().some(([e])=>S.join[e]);
+ const joins=()=>{const J={...S.join};for(const[e]of sides(k0))delete J[e];if(off)for(const[e]of match())J[e]=1;return J};
  const quit=()=>{shut();city()};let kind=kindOf(t);
  const cards=()=>KIND[kind].map(k=>`<button data-a="b" data-n="${k}">${bThumb(k,STY[c][1])}${NM[k][0]}<span class="tag st" aria-label="${STAR[k]?STAR[k]+' stars':'Free'}">${STAR[k]?STAR[k]+im('star'):'Free'}</span></button>`).join('');
  const fill=()=>{const p=document.querySelector('.pick');p.innerHTML=cards();p.scrollLeft=0;document.querySelectorAll('.kinds button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.n===kind));const on=p.querySelector(`[data-n="${t}"]`);if(on)p.scrollLeft=on.offsetLeft-p.clientWidth/2+49};
  const mark=()=>document.querySelectorAll('.pick button').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.n===t)});
- const paint=()=>{city({k:k0,v:{t,s:c},pop:k0,edit:1});$('foot').hidden=true;$('tName').textContent=NM[t][0];
+ const paint=()=>{city({k:k0,v:{t,s:c},pop:k0,edit:1,join:joins()});$('foot').hidden=true;$('tName').textContent=NM[t][0];
   mark();document.querySelectorAll('.pal button').forEach((x,k)=>{x.setAttribute('aria-pressed',k===c);x.classList.toggle('lk',!!STY[k][2]&&!has('s:'+k))});
-  document.querySelector('.pal').style.visibility=PLAIN.includes(t)?'hidden':'';const p=lockS()?STY[c][2]:0,pb=$('tPass');if(pb){pb.hidden=!!p||!owe();pb.innerHTML=S.pass?`Use pass <em>${S.pass}</em>`:'Get a pass'}const b=$('tOk'),w=owe();b.disabled=p?p>S.coins:w>S.stars;b.innerHTML=p?`Buy for ${p} ${im('coin').replace('<img','<img width="22" height="22"')}`:w?`${w>S.stars?'You need':v?'Pay':'Build for'} ${w} ${im('star').replace('<img','<img width="24" height="24"')}`:same()?'Done':'Put it here'};
- dlg(`<b class="d" id="tName" style="font-size:21px"></b><div class="kinds" role="group" aria-label="Style">${Object.keys(KIND).map(k=>`<button data-a="k" data-n="${k}">${k}</button>`).join('')}</div><div class="pick"></div><div class="pal" >${STY.map((s,k)=>`<button data-a="s" data-n="${k}" aria-label="${s[0]} colours${s[2]?', '+s[2]+' coins':''}"><i style="background:linear-gradient(135deg,${s[1][1]} 50%,${s[1][0]} 50%);box-shadow:inset 0 0 0 1px #0002"></i></button>`).join('')}</div><div class="row"><button class="big alt no" data-a="x" aria-label="Cancel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="big gold" id="tPass" data-a="ps"></button><button class="big" id="tOk" data-a="ok"></button></div>`,
- {k:b=>{kind=b.dataset.n;fill();mark();b.scrollIntoView({inline:'center',block:'nearest'})},b:b=>{t=b.dataset.n;paint()},s:b=>{c=+b.dataset.n;const x=document.querySelector('.pick'),l=x&&x.scrollLeft;if(x){x.innerHTML=cards();x.scrollLeft=l}paint()},x:quit,ok:()=>{
-  if(same())return quit();
+  const near=match().length,rd=$('tRoad'),pl=document.querySelector('.pal');rd.hidden=!near;rd.querySelectorAll('button').forEach((x,q)=>x.setAttribute('aria-pressed',!!q===off));pl.style.visibility=PLAIN.includes(t)?'hidden':'';pl.hidden=!!near&&PLAIN.includes(t);const p=lockS()?STY[c][2]:0,pb=$('tPass');if(pb){pb.hidden=!!p||!owe();pb.innerHTML=S.pass?`Use pass <em>${S.pass}</em>`:'Get a pass'}const b=$('tOk'),w=owe();b.disabled=p?p>S.coins:w>S.stars;b.innerHTML=p?`Buy for ${p} ${im('coin').replace('<img','<img width="22" height="22"')}`:w?`${w>S.stars?'You need':v?'Pay':'Build for'} ${w} ${im('star').replace('<img','<img width="24" height="24"')}`:same()?'Done':'Put it here'};
+ dlg(`<b class="d" id="tName" style="font-size:21px"></b><div class="kinds" role="group" aria-label="Style">${Object.keys(KIND).map(k=>`<button data-a="k" data-n="${k}">${k}</button>`).join('')}</div><div class="pick"></div><div class="pal" >${STY.map((s,k)=>`<button data-a="s" data-n="${k}" aria-label="${s[0]} colours${s[2]?', '+s[2]+' coins':''}"><i style="background:linear-gradient(135deg,${s[1][1]} 50%,${s[1][0]} 50%);box-shadow:inset 0 0 0 1px #0002"></i></button>`).join('')}</div><div id="tRoad" hidden><b>Road between matching plots</b><button data-a="rd" data-n="0">Yes</button><button data-a="rd" data-n="1">No</button></div><div class="row"><button class="big alt no" data-a="x" aria-label="Cancel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="big gold" id="tPass" data-a="ps"></button><button class="big" id="tOk" data-a="ok"></button></div>`,
+ {k:b=>{kind=b.dataset.n;fill();mark();b.scrollIntoView({inline:'center',block:'nearest'})},b:b=>{t=b.dataset.n;paint()},s:b=>{c=+b.dataset.n;const x=document.querySelector('.pick'),l=x&&x.scrollLeft;if(x){x.innerHTML=cards();x.scrollLeft=l}paint()},rd:b=>{off=b.dataset.n==='1';paint()},x:quit,ok:()=>{
+  if(same()){S.join=joins();return quit()}
   if(lockS()){const p=STY[c][2];if(S.coins<p)return;S.coins-=p;S.own.push('s:'+c);save();tune([659,880]);paint();return}
   finish(0)},ps:()=>{if(S.pass)finish(1);else store('pass',()=>{shut();task(k0,{t,c})})}},{sheet:1,esc:quit});
  $('dlg').style.setProperty('--coin',I('coin'));fill();paint();document.querySelector('.kinds [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
@@ -1160,7 +1199,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </style>
 <script>
 {
-const $=i=>document.getElementById(i),VER='1.6',D=window.Droid,app=$('app'),dlg=$('dlg');
+const $=i=>document.getElementById(i),VER='1.7',D=window.Droid,app=$('app'),dlg=$('dlg');
 document.querySelector('.name').insertAdjacentHTML('afterend','<button id="news" hidden>Update needed: tap to get it</button>');
 app.insertAdjacentHTML('beforeend','<div id="upd" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="ut"><h2 id="ut">Update needed</h2><p id="uv"></p><p id="un"></p><div class="row"><button class="big alt" id="ul">Later</button><button class="big" id="uy">Update now</button></div></div></div>');
 let whole=false,asked=false,said='';
@@ -1191,5 +1230,5 @@ if($('dName').textContent||$('pcs').children.length)D?.ok();
 D?.check();
 }
 </script>
-<!--game:7-->
+<!--game:8-->
 </body></html>
