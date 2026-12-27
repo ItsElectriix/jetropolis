@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "title": "Jetropolis 1.0",
+  "alpha": false,
+  "notes": [
+    "The first version of Jetropolis for Android",
+    "60 levels with parcels, pilots, weeds and safes",
+    "Build one big city from 42 buildings, and watch it grow onto new land",
+    "Later updates arrive inside the app. Don't uninstall it to update, or your city will be wiped"
+  ]
+}
