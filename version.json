@@ -1,7 +1,7 @@
 {
   "code": 1,
-  "game": 9,
-  "loud": 9,
-  "name": "1.8",
-  "notes": "Planes now always fly to something in your way, like barriers, boxes and mud. You can turn the cars on or off in settings."
+  "game": 10,
+  "loud": 10,
+  "name": "1.9",
+  "notes": "You can now turn off the plane that flies over your city, in settings next to the cars button."
 }

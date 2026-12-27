@@ -781,7 +781,7 @@ const URLS={},I=k=>URLS[k]||(URLS[k]=U(ART[k])),src=k=>I(k).slice(5,-2);
 {
 const $=i=>document.getElementById(i),KEY='skyline-swap-v1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TOOLS={ball:['Wrecking ball','Clears one tile',200],roll:['Roller','Clears a row',300],crane:['Crane','Clears a column',300],mix:['Shuffle','Mixes up the tiles',150]};
-const fresh=()=>({lv:1,stars:0,coins:500,plots:Object.fromEntries(['0,0','1,0','2,0','0,1','1,1','2,1'].map(k=>[k,null])),f:'1,0',land:0,tools:{ball:2,roll:1,crane:1,mix:1},streak:0,snd:1,cars:1,play:null,name:'',setup:0,col:0,join:{},own:[],boost:{p:1,h:1,b:0,g:0,x1:0,x3:0,x5:0,x10:0},pass:0,paid:[],tiles:TILES.map(t=>({...t})),pics:0,me:null});
+const fresh=()=>({lv:1,stars:0,coins:500,plots:Object.fromEntries(['0,0','1,0','2,0','0,1','1,1','2,1'].map(k=>[k,null])),f:'1,0',land:0,tools:{ball:2,roll:1,crane:1,mix:1},streak:0,snd:1,cars:1,jets:1,play:null,name:'',setup:0,col:0,join:{},own:[],boost:{p:1,h:1,b:0,g:0,x1:0,x3:0,x5:0,x10:0},pass:0,paid:[],tiles:TILES.map(t=>({...t})),pics:0,me:null});
 let S=fresh(),E=null,L=null,mv=0,busy=false,fast=1.28,sel=-1,tool=null,hintT=0,run=0,els=new Map(),bx=new Map(),md=new Map(),cur=-1,held=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const wait=ms=>new Promise(f=>setTimeout(f,ms*fast*(calm?.5:1)));
@@ -913,7 +913,7 @@ function draw(o={}){OWN=S.plots;JOIN=o.join||S.join;LOOK=k=>o.k===k?o.v:OWN[k];c
  const K=Object.keys(OWN).sort(byRow),[fx,fy]=xy(S.f),near=k=>{const[x,y]=xy(k);return Math.abs(x-fx)+Math.abs(y-fy)<4},parts=[ground(o.edit)];
  for(const k of K)parts.push(lot(k,o.k===k?o.v:OWN[k],{pop:o.pop===k,rise:o.rise===k,live:near(k)}));
  parts.push(LAYER(o.edit?'':K.filter(k=>!OWN[k]).map(k=>{const[a,b]=spot(k);return`<g class="slot" data-k="${k}" transform="translate(${a.toFixed(1)} ${b.toFixed(1)})">${pin(46,46)}</g>`}).join(''),'z-index:3000'));
- const[a,b]=middle();parts.push(o.edit?'<svg></svg>':LAYER(`<g transform="translate(${(a-40).toFixed(0)} ${(b-90).toFixed(0)})">${flyer}</g>`,'pointer-events:none;z-index:3000'));
+ const[a,b]=middle();parts.push(o.edit||!S.jets?'<svg></svg>':LAYER(`<g transform="translate(${(a-40).toFixed(0)} ${(b-90).toFixed(0)})">${flyer}</g>`,'pointer-events:none;z-index:3000'));
  if(shown.length!==parts.length){W.innerHTML=parts.join('');shown=parts}
  else parts.forEach((p,i)=>{if(p!==shown[i]){W.children[i].outerHTML=p;shown[i]=p}});setCars()}
 const middle=()=>{const[a,b,c,e]=span(Object.keys(OWN));return[(a+b)/2,(c+e)/2]};
@@ -977,7 +977,7 @@ function task(k0,keepPick){const v=S.plots[k0],sug=suggest(k0);S.f=k0;
  $('dlg').style.setProperty('--coin',I('coin'));fill();paint();document.querySelector('.kinds [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 const POWER=[['p','Plane','Make a square of four. It clears the tiles around it, then flies to something in your way.'],['h','Tram','Get four in a row. It clears a whole line.'],['b','Dynamite','Make an L or T shape. It blows up everything close by.'],['g','City globe','Get five in a row. It clears every tile of one colour. Swap two globes to clear the whole board.']];
 const how=bk=>dlg(`<h2>How to play</h2><div class="list">${POWER.map(p=>`<div>${im(p[0])}<span><b>${p[1]}</b><br>${p[2]}</span></div>`).join('')}${[['c1','Boxes','Match next to them to break them.'],['m1','Mud','Match on top of it to clean it.'],['L','Barriers','Match the tile inside to free it.'],['gift','Parcels','Break one to get a free power-up. From level 12.'],['item','Pilots','Get them to the bottom. From level 16.'],['W','Weeds','Match the tile inside to cut them. Leave them and they spread. From level 22.'],['safe','Safes','Match the same colour next to them. From level 28.']].map(p=>`<div>${im(p[0])}<span><b>${p[1]}</b><br>${p[2]}</span></div>`).join('')}</div><p>Tap a power-up to use it. Swap two together for a bigger bang.</p><div class="row"><button class="big" data-a="x">Got it</button></div>`,{x:bk},{esc:bk});
-function settings(){dlg(`<h2>Jetropolis</h2><div class="menu"><button class="big alt" data-a="c">Your helper</button><button class="big alt" data-a="t">Change tiles</button><button class="big alt" data-a="n">City name</button><button class="big alt" data-a="s">Sound: ${S.snd?'on':'off'}</button><button class="big alt" data-a="v">Cars: ${S.cars?'on':'off'}</button><button class="big alt" data-a="h">How to play</button><button class="big alt" data-a="e">Start again</button><button class="big" data-a="x">Close</button></div>`,{c:()=>create(settings),s:()=>{S.snd^=1;save();settings()},v:()=>{S.cars^=1;save();if(!$('city').hidden)setCars();settings()},t:()=>tileMenu(settings),n:rename,h:()=>how(settings),e:()=>erase(1),x:()=>{shut();if(!$('city').hidden)city()}},{esc:()=>{shut();if(!$('city').hidden)city()}})}
+function settings(){dlg(`<h2>Jetropolis</h2><div class="menu"><button class="big alt" data-a="c">Your helper</button><button class="big alt" data-a="t">Change tiles</button><button class="big alt" data-a="n">City name</button><button class="big alt" data-a="s">Sound: ${S.snd?'on':'off'}</button><button class="big alt" data-a="v">Cars: ${S.cars?'on':'off'}</button><button class="big alt" data-a="j">Planes: ${S.jets?'on':'off'}</button><button class="big alt" data-a="h">How to play</button><button class="big alt" data-a="e">Start again</button><button class="big wide" data-a="x">Close</button></div>`,{c:()=>create(settings),s:()=>{S.snd^=1;save();settings()},j:()=>{S.jets^=1;save();if(!$('city').hidden)draw();settings()},v:()=>{S.cars^=1;save();if(!$('city').hidden)setCars();settings()},t:()=>tileMenu(settings),n:rename,h:()=>how(settings),e:()=>erase(1),x:()=>{shut();if(!$('city').hidden)city()}},{esc:()=>{shut();if(!$('city').hidden)city()}})}
 function erase(n){const T=[0,['Start again?',`You are on level ${S.lv} with ${built()} buildings.`,'Yes, start again'],['Are you sure?','You will lose your city, stars, coins and tools.','Yes, I am sure'],['Last chance','You cannot get it back.','Delete it all']][n];
  dlg(`<h2>${T[0]}</h2><p>${T[1]}</p><div class="row"><button class="big" data-a="x">Keep it</button><button class="big red" data-a="y">${T[2]}</button></div>`,{x:settings,y:()=>{if(n<3)return erase(n+1);const{paid,tiles,pics}=S;S={...fresh(),paid,tiles,pics};TH=0;shut();city()}},{esc:settings})}
 $('gear').onclick=settings;
@@ -1200,7 +1200,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </style>
 <script>
 {
-const $=i=>document.getElementById(i),VER='1.8',D=window.Droid,app=$('app'),dlg=$('dlg');
+const $=i=>document.getElementById(i),VER='1.9',D=window.Droid,app=$('app'),dlg=$('dlg');
 document.querySelector('.name').insertAdjacentHTML('afterend','<button id="news" hidden>Update needed: tap to get it</button>');
 app.insertAdjacentHTML('beforeend','<div id="upd" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="ut"><h2 id="ut">Update needed</h2><p id="uv"></p><p id="un"></p><div class="row"><button class="big alt" id="ul">Later</button><button class="big" id="uy">Update now</button></div></div></div>');
 let whole=false,asked=false,said='';
@@ -1231,5 +1231,5 @@ if($('dName').textContent||$('pcs').children.length)D?.ok();
 D?.check();
 }
 </script>
-<!--game:9-->
+<!--game:10-->
 </body></html>
