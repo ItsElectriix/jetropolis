@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jetropolis</title>
-<meta name="claude:search" content="Jetropolis is a match-3 puzzle game about building a city, in the style of Royal Match and Gardenscapes. Swap suitcases, control towers, taxis, passports and skyscrapers, make trams, planes, dynamite and city globes, win stars, then design your own city: name it, pick its setting and fill each plot with any of 42 buildings, and watch the city grow onto new land. A coin shop sells power-ups, build passes and scenery. Later levels add parcels, pilots, spreading weeds and colour safes. Every level has its own board outline, such as a plane, heart or castle. Bold and colourful, no ads.">
+<meta name="claude:search" content="Jetropolis is a match-3 puzzle game about building a city, in the style of Royal Match and Gardenscapes. Swap suitcases, control towers, taxis, passports and skyscrapers, make trams, planes, dynamite and city globes, win stars, then design your own city: name it, pick its setting and fill each plot with any of 42 buildings, and grow the city in any direction. A coin shop sells power-ups, build passes and scenery. Later levels add parcels, pilots, spreading weeds and colour safes. Every level has its own board outline, such as a plane, heart or castle. Bold and colourful, no ads.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&display=swap">
 <style>
 /* One palette in both themes: ink, white surfaces, one burnt-orange action colour; the district sets the backdrop */
@@ -526,10 +526,16 @@ const PACKS=[['coins_1000',1000,'£0.99','Small pack'],['coins_2500',2500,'£1.9
 const SKY={ship:['Airship','Floats over your city',800],pair:['Second jet','One more plane in the sky',600]};
 /* a built plot is {t: building, s: colours}; older saves hold only the colours */
 const bt=(d,i,v)=>v==null?null:typeof v==='number'?{t:DIST[d].t[i][1],s:v}:v;
-/* the city grows one piece of land at a time. at = place on the grid, then the building first suggested for each plot */
+/* the city grows one piece of land at a time, in any direction the player picks.
+   Each row: grid place used by saves from before players could choose, then the building first suggested for each plot. */
 const LAND=[[0,0,'bakery fountain park terrace hall school'],[1,0,'boat stalls fish loft wheel light'],[0,1,'metro cafe theatre hotel spire tower'],[1,1,'balloon play glass turbine stadium museum'],[2,0,'runway hangar terminal ctower helipad garden'],[2,1,'studios sculpture mural gallery twist curve'],[0,2,'mill timber church castle pyramid villa'],[1,2,'park cafe fountain tower garden hotel'],[2,2,'boat play studios light wheel stadium']];
-const DIST=LAND.map(([x,y,l])=>({at:[x,y],t:[['','road'],...l.split(' ').map(k=>['',k])]}));
-const org=d=>{const[x,y]=DIST[d].at;return[(272*x-180*y)*.866,(272*x+180*y)*.5]};
+const MAXLAND=36;
+const DIST=Array.from({length:MAXLAND},(_,i)=>({t:[['','road'],...LAND[i%LAND.length][2].split(' ').map(k=>['',k])]}));
+/* where each piece of land sits: AT[n] = [across, down] on the grid */
+let AT=[[0,0]];
+const place3=([x,y])=>[(272*x-180*y)*.866,(272*x+180*y)*.5],org=d=>place3(AT[d]);
+/* empty places that touch the city */
+const around=()=>{const t=new Set(AT.map(String)),o=[];if(AT.length>=MAXLAND)return o;for(const[x,y]of AT)for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const k=[x+a,y+b];if(!t.has(''+k)){t.add(''+k);o.push(k)}}return o};
 const POS=[[126,82],[8,100],[100,100],[192,100],[8,8],[100,8],[192,8]];
 const car=(c,x,y,a)=>B(x,y,0,a?8:17,a?17:8,4,c)+B(x+(a?1:4),y+(a?4:1),4,a?6:9,a?9:6,4,'#dfe9ee');
 const roads=(f,z=0)=>flat(0,80,272,20,f,z)+flat(80,0,20,180,f,z)+flat(172,0,20,180,f,z);
@@ -548,11 +554,14 @@ function land(d,o={}){const X=DIST[d],b={},W=THEMES[TH],[ox,oy]=org(d);for(const
  const c0=b[0]?STY[b[0].s][1]:null,at=i=>`class="slot" data-d="${d}" data-t="${i}" role="button" tabindex="0" aria-label="${i?'Plot '+i:'Road'}${b[i]?', '+(i?NM[b[i].t][0]:'paved'):', empty, '+(i?'choose what to build':'costs 1 star')}"`;
  const lot=i=>{const[x,y]=POS[i],[a,q]=P3(x,y).split(' ');return`<g ${at(i)}><g transform="translate(${a} ${q})">${b[i]?`<g class="${o.pop===i?'pop':''}">${D[b[i].t](STY[b[i].s][1])}</g>`:flat(3,3,66,66,'#c4ab8a')+flat(9,9,54,54,'none',0,'stroke="#fff" stroke-width="1.500" stroke-dasharray="6 5" opacity=".8"')+el(-24,42,7,3.500,'#a58a68')+el(26,30,9,4,'#ab906e')}</g></g>`};
  const pins=[4,5,6,0,1,2,3].filter(i=>!b[i]).map(i=>{const[x,y]=POS[i];return`<g ${at(i)}>${i?pin(x+36,y+36):pin(136,90,STAR.road)}</g>`}).join('');
- return`<svg class="ar${o.live?' live':''}" style="left:${ox.toFixed(1)}px;top:${oy.toFixed(1)}px" width="1" height="1" viewBox="0 0 1 1"><g class="${o.rise?'rise':''}">${FL(0,180,-12,r(0,-12,272,12,'#a58f77'))}${FR(272,180,-12,r(0,-12,180,12,shade('#a58f77',-.25)))}${flat(0,0,272,180,W.land)}<g ${at(0)}>${road(c0)}</g>${lot(4)}${lot(5)}${lot(6)}${c0?cars(c0):''}${lot(1)}${lot(2)}${lot(3)}${pins}</g></svg>`}
+ if(o.pins)return`<svg class="ar live" style="z-index:2;left:${ox.toFixed(1)}px;top:${oy.toFixed(1)}px" width="1" height="1" viewBox="0 0 1 1">${pins}</svg>`;
+ return`<svg class="ar${o.live?' live':''}" style="left:${ox.toFixed(1)}px;top:${oy.toFixed(1)}px" width="1" height="1" viewBox="0 0 1 1"><g class="${o.rise?'rise':''}">${FL(0,180,-12,r(0,-12,272,12,'#a58f77'))}${FR(272,180,-12,r(0,-12,180,12,shade('#a58f77',-.25)))}${flat(0,0,272,180,W.land)}<g ${at(0)}>${road(c0)}</g>${lot(4)}${lot(5)}${lot(6)}${c0?cars(c0):''}${lot(1)}${lot(2)}${lot(3)}</g></svg>`}
 /* shadow under the open land, and an outline of the next piece */
-function ground(n){let h='';for(let d=0;d<n;d++){const[x,y]=DIST[d].at.map((v,i)=>v*[272,180][i]);h+=[5,12].map(q=>pg([[x-q,y-q,-26],[x+272+q,y-q,-26],[x+272+q,y+180+q,-26],[x-q,y+180+q,-26]],'#1a2430','opacity=".1"')).join('')}
- if(n<DIST.length){const[x,y]=DIST[n].at.map((v,i)=>v*[272,180][i]),[X,Y]=P3(x+136,y+90).split(' ').map(Number);h+=`<g class="slot" data-lock="1" role="button" tabindex="0" aria-label="New land, not open yet">${flat(x+4,y+4,264,172,'#fff',0,'opacity=".28"')}${flat(x+4,y+4,264,172,'none',0,'stroke="#fff" stroke-width="3" stroke-dasharray="11 9"')}<g transform="translate(${X} ${Y})">${ci(0,-8,27,'#17143f')}${pa('M-7-10v-6a7 7 0 0 1 14 0v6','none','stroke="#fff" stroke-width="4"')}${r(-11,-11,22,17,'#ffd02e',4)}${ci(0,-3,2.500,'#17143f')}</g></g>`}
- return`<svg width="1" height="1" viewBox="0 0 1 1">${h}</svg>`}
+function ground(ready){let h='';const xy=q=>[q[0]*272,q[1]*180];for(const a of AT){const[x,y]=xy(a);h+=[5,12].map(q=>pg([[x-q,y-q,-26],[x+272+q,y-q,-26],[x+272+q,y+180+q,-26],[x-q,y+180+q,-26]],'#1a2430','opacity=".1"')).join('')}
+ let m='';for(const a of around()){const[x,y]=xy(a),[X,Y]=P3(x+136,y+90).split(' ').map(Number),g=`class="slot" data-grow="${a}" role="button" tabindex="0" aria-label="${ready?'Grow the city here':'New land, not open yet'}"`;
+  h+=`<g ${g}>${flat(x+6,y+6,260,168,'#fff',0,`opacity="${ready?.4:.16}"`)}${flat(x+6,y+6,260,168,'none',0,`stroke="#fff" stroke-width="3" stroke-dasharray="11 9" opacity="${ready?1:.6}"`)}</g>`;
+  m+=`<g ${g} transform="translate(${X} ${Y})">${ready?`<g class="bob">${ci(0,-8,34,'#fff')}${ci(0,-8,29,'#1fae66')}${pa('M0-22v28M-14-8h28','none','stroke="#fff" stroke-width="6" stroke-linecap="round"')}</g>`:ci(0,-8,21,'#17143f','opacity=".75"')+pa('M-5-10v-5a5 5 0 0 1 10 0v5','none','stroke="#fff" stroke-width="3"')+r(-8,-11,16,12,'#ffd02e',3)}</g>`}
+ return`<svg width="1" height="1" viewBox="0 0 1 1">${h}</svg>`+(ready?`<svg class="ar live" style="z-index:3" width="1" height="1" viewBox="0 0 1 1">${m}</svg>`:`<svg width="1" height="1" viewBox="0 0 1 1">${m}</svg>`)}
 /* pieces: soft light from the top left, no outlines */
 const G=(id,a,b,v)=>`<linearGradient id="${id}" x1="${v?0:.1}" y1="0" x2="${v?0:.8}" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 const RG=(id,a,b,c)=>`<radialGradient id="${id}" cx=".34" cy=".26" r=".85"><stop stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
@@ -600,7 +609,7 @@ const URLS={},I=k=>URLS[k]||(URLS[k]=U(ART[k])),src=k=>I(k).slice(5,-2);
 {
 const $=i=>document.getElementById(i),KEY='skyline-swap-v1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TOOLS={ball:['Wrecking ball','Clears one tile',200],roll:['Roller','Clears a row',300],crane:['Crane','Clears a column',300],mix:['Shuffle','Mixes up the tiles',150]};
-const fresh=()=>({lv:1,stars:0,coins:500,city:LAND.map(()=>({})),d:0,tools:{ball:2,roll:1,crane:1,mix:1},streak:0,snd:1,play:null,name:'',setup:0,theme:0,own:[],boost:{p:1,h:1,b:0,g:0,m:0},pass:0,paid:[]});
+const fresh=()=>({lv:1,stars:0,coins:500,city:[{}],at:[[0,0]],d:0,tools:{ball:2,roll:1,crane:1,mix:1},streak:0,snd:1,play:null,name:'',setup:0,theme:0,own:[],boost:{p:1,h:1,b:0,g:0,m:0},pass:0,paid:[]});
 let S=fresh(),E=null,L=null,mv=0,busy=false,fast=1.28,sel=-1,tool=null,hintT=0,run=0,els=new Map(),bx=new Map(),md=new Map(),cur=-1,held=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const wait=ms=>new Promise(f=>setTimeout(f,ms*fast*(calm?.5:1)));
@@ -633,18 +642,18 @@ function store(tab='power',back=()=>{shut();city()},top=0){const L=shelf[tab](),
 
 /* ---- city ---- */
 const count=d=>Object.keys(S.city[d]).length,full=d=>count(d)===7,open=d=>d===0||full(d-1);
-const opened=()=>{let n=1;while(n<LAND.length&&full(n-1))n++;return n};
+const opened=()=>S.at.length,canGrow=()=>S.at.length<MAXLAND&&S.city.every((_,d)=>full(d));
 let shown=[],cam={x:0,y:0,k:1},camOn='';
 /* only the pieces that changed are drawn again */
-function draw(o={}){const n=opened(),W=$('world'),L=[THEMES[TH].night?`<svg id="stars" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">${Array.from({length:60},(_,i)=>ci((i*97)%400,(i*61)%560,.7+(i%3)*.4,'#fff',`opacity="${.35+(i%4)*.15}"`)).join('')}</svg>`:''];backdrop();
+function draw(o={}){AT=S.at;const n=opened(),W=$('world'),L=[THEMES[TH].night?`<svg id="stars" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">${Array.from({length:60},(_,i)=>ci((i*97)%400,(i*61)%560,.7+(i%3)*.4,'#fff',`opacity="${.35+(i%4)*.15}"`)).join('')}</svg>`:''];backdrop();
  const st=$('stars');if(!!st!==!!L[0]){st?.remove();if(L[0])W.insertAdjacentHTML('beforebegin',L[0])}
- const order=[...Array(n).keys()].sort((a,b)=>{const p=DIST[a].at,q=DIST[b].at;return p[0]+p[1]-q[0]-q[1]||p[0]-q[0]});
+ const order=[...Array(n).keys()].sort((a,b)=>{const p=AT[a],q=AT[b];return p[0]+p[1]-q[0]-q[1]||p[0]-q[0]});
  const c=S.city[S.d][0],[fx,fy]=org(S.d),fc=c!=null?STY[bt(S.d,0,c).s][1][1]:'#f5401b';
- const parts=[ground(n),...order.map(d=>land(d,{built:o.built&&d===S.d?o.built:S.city[d],pop:d===S.d?o.pop:undefined,live:d===S.d,rise:o.rise===d})),o.edit?'<svg></svg>':`<svg class="ar live" style="left:${fx}px;top:${fy}px;pointer-events:none" width="1" height="1" viewBox="0 0 1 1">${flyers({ship:has('f:ship'),pair:has('f:pair')},fc)}</svg>`];
+ const parts=[...ground(canGrow()&&!o.edit).split(/(?<=<\/svg>)(?=<svg)/),...order.map(d=>land(d,{built:o.built&&d===S.d?o.built:S.city[d],pop:d===S.d?o.pop:undefined,live:d===S.d,rise:o.rise===d})),...order.map(d=>land(d,{built:o.built&&d===S.d?o.built:S.city[d],pins:1})),o.edit?'<svg></svg>':`<svg class="ar live" style="left:${fx}px;top:${fy}px;pointer-events:none" width="1" height="1" viewBox="0 0 1 1">${flyers({ship:has('f:ship'),pair:has('f:pair')},fc)}</svg>`];
  if(shown.length!==parts.length){W.innerHTML=parts.join('');shown=parts}
  else parts.forEach((p,i)=>{if(p!==shown[i]){W.children[i].outerHTML=p;shown[i]=p}})}
 const V0=()=>{const e=$('scene');return[e.clientWidth||360,e.clientHeight||640]};
-function limits(){const n=opened(),m=Math.min(n+1,LAND.length);let a=1e9,b=-1e9,c=1e9,e=-1e9;for(let d=0;d<m;d++){const[x,y]=org(d);a=Math.min(a,x-156);b=Math.max(b,x+236);c=Math.min(c,y-90);e=Math.max(e,y+232)}return[a,b,c,e]}
+function limits(){let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const q of[...AT,...around()]){const[x,y]=place3(q);a=Math.min(a,x-156);b=Math.max(b,x+236);c=Math.min(c,y-90);e=Math.max(e,y+232)}return[a,b,c,e]}
 function apply(glide,hold){const[w,h]=V0(),[a,b,c,e]=limits(),lo=Math.min(w/(b-a+30),(h-240)/(e-c),w/420);cam.k=Math.max(lo,Math.min(w/150,cam.k));cam.x=Math.max(a+60,Math.min(b-60,cam.x));cam.y=Math.max(c+60,Math.min(e-40,cam.y));
  const W=$('world');W.classList.toggle('glide',!!glide);W.classList.toggle('hold',!!hold);W.style.transform=`translate(${w/2}px,${h*(cam.at||.55)}px) scale(${cam.k}) translate(${-cam.x}px,${-cam.y}px)`}
 /* look at one piece of land */
@@ -653,9 +662,9 @@ function whole(){const[w,h]=V0(),[a,b,c,e]=limits();cam={x:(a+b)/2,y:(c+e)/2,k:M
 function city(o={}){S.play=null;run++;$('play').hidden=true;$('city').hidden=false;$('app').classList.remove('playing');$('foot').hidden=false;const n=opened();S.d=Math.min(S.d,n-1);draw(o);
  const key=S.d+(o.edit?'e':'');if(camOn!==key||o.rise!==undefined){aim(S.d,camOn!=='',o.edit);camOn=key}
  const N=S.city.reduce((a,c)=>a+Object.keys(c).filter(k=>k!=='0').length,0);
- $('nStar').textContent=S.stars;$('nCoin').textContent=S.coins;$('dName').textContent=S.name||'Jetropolis';$('dBar').innerHTML=DIST[n-1].t.map((_,i)=>`<i class="${i<count(n-1)?'on':''}"></i>`).join('');$('dSub').textContent=(N===1?'1 building':N+' buildings')+(full(n-1)?'':`, ${7-count(n-1)} to go for more land`);$('app').classList.toggle('night',!!THEMES[TH].night);$('city').classList.toggle('edit',!!o.edit);if(!S.setup&&!o.edit)setup();
+ $('nStar').textContent=S.stars;$('nCoin').textContent=S.coins;$('dName').textContent=S.name||'Jetropolis';$('dBar').innerHTML=DIST[n-1].t.map((_,i)=>`<i class="${i<count(n-1)?'on':''}"></i>`).join('');$('dSub').textContent=(N===1?'1 building':N+' buildings')+(canGrow()?', ready to grow!':full(n-1)?'':`, ${7-count(n-1)} to go for more land`);$('app').classList.toggle('night',!!THEMES[TH].night);$('city').classList.toggle('edit',!!o.edit);if(!S.setup&&!o.edit)setup();
  $('prev').style.display=$('next').style.display=n>1?'':'none';$('prev').disabled=!S.d;$('next').disabled=S.d>=n-1;
- $('go').innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 4.800v14.400q0 1.500 1.300.8l11.400-7.200q1.200-.8 0-1.600L8.300 4q-1.300-.7-1.300.8z"/></svg>Level '+S.lv;$('build').disabled=full(n-1);$('build').textContent=full(n-1)?'All built':'Build';save()}
+ $('go').innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 4.800v14.400q0 1.500 1.300.8l11.400-7.200q1.200-.8 0-1.600L8.300 4q-1.300-.7-1.300.8z"/></svg>Level '+S.lv;$('build').disabled=full(n-1)&&!canGrow();$('build').textContent=canGrow()?'Grow':full(n-1)?'All built':'Build';save()}
 /* drag to move, pinch or scroll to zoom */
 {const E=$('scene'),P=new Map();let moved=false,gap=0;const mid=()=>{const v=[...P.values()];return[v.reduce((a,p)=>a+p[0],0)/v.length,v.reduce((a,p)=>a+p[1],0)/v.length,v.length>1?Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]):0]};
  const zoomAt=(f,x,y)=>{const b=E.getBoundingClientRect(),[w,h]=V0(),dx=x-b.left-w/2,dy=y-b.top-h*(cam.at||.55),k=cam.k;cam.k*=f;const n=Math.max(.05,Math.min(w/150,cam.k));cam.k=n;cam.x+=dx/k-dx/n;cam.y+=dy/k-dy/n};
@@ -672,8 +681,10 @@ function city(o={}){S.play=null;run++;$('play').hidden=true;$('city').hidden=fal
 $('shop').onclick=()=>store();$('coinB').onclick=()=>store('coins');
 $('prev').onclick=()=>{S.d--;city()};$('next').onclick=()=>{S.d++;city()};
 $('go').onclick=()=>pre();
-$('build').onclick=()=>{S.d=opened()-1;city();const T=DIST[S.d].t;dlg(`<h2>Build</h2><p style="margin-bottom:0">Choose where to build. Bigger buildings cost more stars.</p><div class="list">${T.map((t,i)=>S.city[S.d][i]!=null?'':`<button data-a="t" data-n="${i}"><span>${i?`<b style="font-weight:600">Plot ${i}</b>, ${i<4?'front':'back'} row`:'<b style="font-weight:600">Build the roads</b>'}</span><em>${i?'Choose':STAR.road+im('star')}</em></button>`).join('')}</div><div class="row"><button class="big alt" data-a="x">Close</button></div>`,{x:shut,t:b=>task(+b.dataset.n)},{esc:shut})};
-const slot=e=>{const g=e.target.closest('.slot');if(!g||!$('dlg').hidden)return;if(g.dataset.lock){const n=7-count(opened()-1);dlg(`${im('crane','hero')}<h2>New land</h2><p>Finish ${n} more ${n===1?'thing':'things'} in your city and it will grow onto this land.</p><div class="row"><button class="big" data-a="x">OK</button></div>`,{x:shut},{esc:shut});return}S.d=+g.dataset.d;task(+g.dataset.t)};
+$('build').onclick=()=>{if(canGrow()){whole();return}S.d=opened()-1;city();const T=DIST[S.d].t;dlg(`<h2>Build</h2><p style="margin-bottom:0">Choose where to build. Bigger buildings cost more stars.</p><div class="list">${T.map((t,i)=>S.city[S.d][i]!=null?'':`<button data-a="t" data-n="${i}"><span>${i?`<b style="font-weight:600">Plot ${i}</b>, ${i<4?'front':'back'} row`:'<b style="font-weight:600">Build the roads</b>'}</span><em>${i?'Choose':STAR.road+im('star')}</em></button>`).join('')}</div><div class="row"><button class="big alt" data-a="x">Close</button></div>`,{x:shut,t:b=>task(+b.dataset.n)},{esc:shut})};
+const slot=e=>{const g=e.target.closest('.slot');if(!g||!$('dlg').hidden)return;if(g.dataset.grow){const at=g.dataset.grow.split(',').map(Number),n=7-count(opened()-1);
+  if(!canGrow()){dlg(`${im('crane','hero')}<h2>New land</h2><p>Finish ${n} more ${n===1?'thing':'things'} in your city. Then you can choose which way it grows.</p><div class="row"><button class="big" data-a="x">OK</button></div>`,{x:shut},{esc:shut});return}
+  dlg(`${im('g','hero')}<h2>Grow here?</h2><p>You will get six new plots on this side of your city.</p><div class="row"><button class="big alt" data-a="x">Not here</button><button class="big" data-a="y">Yes, grow</button></div>`,{x:shut,y:()=>{shut();if(!canGrow())return;S.at.push(at);S.city.push({});S.d=S.at.length-1;city({rise:S.d});tune([392,523,659,784])}},{esc:shut});return}S.d=+g.dataset.d;task(+g.dataset.t)};
 $('scene').onclick=slot;$('scene').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();slot(e)}};
 function task(i,keepPick){const v=bt(S.d,i,S.city[S.d][i]),sug=DIST[S.d].t[i][1];
  /* stars already spent here count towards a dearer building */
@@ -692,12 +703,12 @@ function task(i,keepPick){const v=bt(S.d,i,S.city[S.d][i]),sug=DIST[S.d].t[i][1]
   if(lockS()){const p=STY[c][2];if(S.coins<p)return;S.coins-=p;S.own.push('s:'+c);save();tune([659,880]);paint();return}
   finish(0)},ps:()=>{if(S.pass)finish(1);else store('pass',()=>{shut();task(i,{t,c})})}},{sheet:1,esc:quit});
  $('dlg').style.setProperty('--coin',I('coin'));fill();paint();document.querySelector('.kinds [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
-function done(){S.coins+=500;for(const k in TOOLS)S.tools[k]++;const n=opened()-1,last=full(LAND.length-1);save();$('nCoin').textContent=S.coins;tune([523,659,784,1047,784,1047]);
- dlg(`<div class="burst">${im('g','hero')}</div><h2>${last?'What a city!':'Your city is growing!'}</h2><p>${last?'You have filled all the land. Tap any building to change it, and keep playing to win coins.':'New land has opened up next door, with six more plots.'}</p><div class="prize"><span>${im('coin')}500</span><span>${im('ball')}+1 of each</span></div><div class="row"><button class="big" data-a="x">${last?'See my city':'Show me'}</button></div>`,{x:()=>{shut();if(last){city();whole();return}S.d=n;city({rise:n})}});confetti()}
+function done(){S.coins+=500;for(const k in TOOLS)S.tools[k]++;const last=!canGrow();save();$('nCoin').textContent=S.coins;tune([523,659,784,1047,784,1047]);
+ dlg(`<div class="burst">${im('g','hero')}</div><h2>${last?'What a city!':'Your city is growing!'}</h2><p>${last?'You have filled all the land. Tap any building to change it, and keep playing to win coins.':'Now choose which way it grows. Tap a green plus on any side.'}</p><div class="prize"><span>${im('coin')}500</span><span>${im('ball')}+1 of each</span></div><div class="row"><button class="big" data-a="x">${last?'See my city':'Choose'}</button></div>`,{x:()=>{shut();city();whole()}});confetti()}
 const POWER=[['p','Plane','Make a square of four. It clears the tiles around it, then flies to one more.'],['h','Tram','Get four in a row. It clears a whole line.'],['b','Dynamite','Make an L or T shape. It blows up everything close by.'],['g','City globe','Get five in a row. It clears every tile of one colour. Swap two globes to clear the whole board.']];
 const how=bk=>dlg(`<h2>How to play</h2><div class="list">${POWER.map(p=>`<div>${im(p[0])}<span><b>${p[1]}</b><br>${p[2]}</span></div>`).join('')}${[['c1','Boxes','Match next to them to break them.'],['m1','Mud','Match on top of it to clean it.'],['L','Barriers','Match the tile inside to free it.'],['gift','Parcels','Break one to get a free power-up. From level 12.'],['item','Pilots','Get them to the bottom. From level 16.'],['W','Weeds','Match the tile inside to cut them. Leave them and they spread. From level 22.'],['safe','Safes','Match the same colour next to them. From level 28.']].map(p=>`<div>${im(p[0])}<span><b>${p[1]}</b><br>${p[2]}</span></div>`).join('')}</div><p>Tap a power-up to use it. Swap two together for a bigger bang.</p><div class="row"><button class="big" data-a="x">Got it</button></div>`,{x:bk},{esc:bk});
 function settings(){dlg(`<h2>Jetropolis</h2><p style="margin-bottom:0">Settings</p><div class="row" style="margin-top:16px;flex-direction:column"><button class="big alt" data-a="s" style="flex:none">Sound: ${S.snd?'on':'off'}</button><button class="big alt" data-a="n" style="flex:none">Change city name</button><button class="big alt" data-a="h" style="flex:none">How to play</button><button class="big alt" data-a="e" style="flex:none">Start again</button><button class="big" data-a="x" style="flex:none">Close</button></div>`,{s:()=>{S.snd^=1;save();settings()},n:rename,h:()=>how(settings),e:()=>erase(1),x:shut},{esc:shut})}
-function erase(n){const T=[0,['Start again?',`You are on level ${S.lv} with ${S.city.reduce((a,c)=>a+Object.keys(c).length,0)} of ${LAND.length*7} things built.`,'Yes, start again'],['Are you sure?','You will lose your city, stars, coins and tools.','Yes, I am sure'],['Last chance','You cannot get it back.','Delete it all']][n];
+function erase(n){const T=[0,['Start again?',`You are on level ${S.lv} with ${S.city.reduce((a,c)=>a+Object.keys(c).length,0)} things built.`,'Yes, start again'],['Are you sure?','You will lose your city, stars, coins and tools.','Yes, I am sure'],['Last chance','You cannot get it back.','Delete it all']][n];
  dlg(`<h2>${T[0]}</h2><p>${T[1]}</p><div class="row"><button class="big" data-a="x">Keep it</button><button class="big red" data-a="y">${T[2]}</button></div>`,{x:settings,y:()=>{if(n<3)return erase(n+1);const had=S.paid;S=fresh();S.paid=had;TH=0;shut();city()}},{esc:settings})}
 $('gear').onclick=settings;
 $('dlg').oninput=e=>{if(e.target.id==='cityName'&&!S.setup)S.name=e.target.value};
@@ -866,7 +877,7 @@ $('bd').onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],
  if(!k){k=document.createElement('div');k.id='cur';$('fx').append(k)}place(k,cur)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&esc)esc()});
 /* ---- boot ---- */
-function start(d){let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.city){const f=fresh();S={...f,...o,tools:{...f.tools,...o.tools},boost:{...f.boost,...o.boost}};while(S.city.length<LAND.length)S.city.push({});S.own=S.own.filter(k=>{const c=k.startsWith('b:')&&REFUND[k.slice(2)];if(c)S.coins+=c;return!c});TH=THEMES[S.theme]?S.theme:0}
+function start(d){let o=d&&d.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.city){const f=fresh();S={...f,...o,tools:{...f.tools,...o.tools},boost:{...f.boost,...o.boost}};if(!o.at){/* older city: keep every piece where it was, and let the player choose the next one */let n=1;while(n<S.city.length&&Object.keys(S.city[n-1]).length===7)n++;if(n>1&&!Object.keys(S.city[n-1]).length)n--;S.city=S.city.slice(0,n);S.at=LAND.slice(0,n).map(l=>[l[0],l[1]])}AT=S.at;S.own=S.own.filter(k=>{const c=k.startsWith('b:')&&REFUND[k.slice(2)];if(c)S.coins+=c;return!c});TH=THEMES[S.theme]?S.theme:0}
  if(S.play&&S.play.v!==3)S.play=null;
  if(S.play&&S.play.e){const p=S.play;begin(p)}else city();
  loaded=true;try{window.JetroBilling?.ready?.()}catch(e){}}

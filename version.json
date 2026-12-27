@@ -1,7 +1,7 @@
 {
   "code": 1,
-  "game": 1,
-  "loud": 1,
-  "name": "1.0",
-  "notes": "The first version of Jetropolis."
+  "game": 2,
+  "loud": 2,
+  "name": "1.1",
+  "notes": "Your city can now grow in any direction. Fill your land, then choose which side to build on next."
 }
