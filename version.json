@@ -1,7 +1,7 @@
 {
   "code": 1,
-  "game": 10,
-  "loud": 10,
-  "name": "1.9",
-  "notes": "You can now turn off the plane that flies over your city, in settings next to the cars button."
+  "game": 11,
+  "loud": 11,
+  "name": "1.10",
+  "notes": "Power-ups now clear everything they touch, and it all counts towards your target. The first three levels are nice and easy, then from level 4 it keeps getting harder."
 }

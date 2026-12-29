@@ -305,19 +305,20 @@ class Engine{
   return out}
  ev(t){return{t,rm:[],box:[],mud:[],un:[],made:[],got:[],fx:[]}}
  got(k,i,ev){if(this.goals[k]>0){this.goals[k]--;ev.got.push([k,i])}}
- wet(i,ev){if(this.mud[i]){this.mud[i]--;ev.mud.push(i);if(!this.mud[i])this.got('mud',i,ev)}}
+ /* a match takes one layer off; a power-up clears everything on the square, and all of it counts */
+ wet(i,ev){if(this.mud[i]){this.mud[i]=ev.match?this.mud[i]-1:0;ev.mud.push(i);if(!this.mud[i])this.got('mud',i,ev)}}
  hit(i,ev,seen,q){if(this.hole[i]||seen.has(i))return;seen.add(i);
-  if(this.box[i]){this.box[i]--;ev.box.push(i);if(!this.box[i]){const K=this.kind[i];this.kind[i]=null;this.got(K==='gift'?'gift':typeof K==='number'?'safe':'box',i,ev);
+  if(this.box[i]){this.box[i]=ev.match?this.box[i]-1:0;ev.box.push(i);if(!this.box[i]){const K=this.kind[i];this.kind[i]=null;this.got(K==='gift'?'gift':typeof K==='number'?'safe':'box',i,ev);
     /* a parcel leaves a surprise power-up behind */
     if(K==='gift'){const g=this.mk();g.pw=['p','h','v','b'][this.rnd()*4|0];this.p[i]=g;ev.made.push({i,p:g,from:[]})}}return}
   const p=this.p[i];
-  if(p){if(p.lock){if(p.lock===2)this.cut=1;this.got(p.lock===2?'weed':'lock',i,ev);p.lock=0;ev.un.push(p.id);return}
+  if(p){if(p.lock){if(p.lock===2)this.cut=1;this.got(p.lock===2?'weed':'lock',i,ev);p.lock=0;ev.un.push(p.id);if(ev.match)return}
    if(p.item){this.wet(i,ev);return}
    if(p.pw){if(!p.on){p.on=1;q.push({i,k:p.pw,p})}return}
    this.p[i]=null;ev.rm.push({id:p.id,i,k:p.k});this.got('c'+p.k,i,ev)}
   this.wet(i,ev)}
  adj(i){const c=i%this.W,o=[];if(c)o.push(i-1);if(c<this.W-1)o.push(i+1);if(i>=this.W)o.push(i-this.W);if(i+this.W<this.p.length)o.push(i+this.W);return o}
- common(){const n=Array(this.nc).fill(0);this.p.forEach(p=>{if(p&&!p.pw&&!p.item)n[p.k]++});return n.indexOf(Math.max(...n))}
+ common(){const n=Array(this.nc).fill(0);this.p.forEach(p=>{if(p&&!p.pw&&!p.item)n[p.k]++});/* a colour you still need comes first */const w=n.map((v,k)=>v&&this.goals['c'+k]>0?v+999:v);return w.indexOf(Math.max(...w))}
  /* planes always go for something in the way first, then a colour you need, then anything */
  target(tk){const g=this.goals,A=[],N=[],B=[];for(let i=0;i<this.p.length;i++){if(this.hole[i]||tk.has(i))continue;const p=this.p[i];
    const K=this.kind[i];if((this.box[i]&&(K==='gift'?g.gift>0:typeof K==='number'?g.safe>0:g.box>0))||(this.mud[i]&&g.mud>0&&!this.box[i])||(p&&p.lock&&(p.lock===2?g.weed:g.lock)>0))A.push(i);else if(p&&p.item){const j=i+this.W;if(j<this.p.length&&!this.hole[j]&&!tk.has(j)&&!(this.p[j]&&(this.p[j].item||this.p[j].pw)))A.push(j,j)}else if(p&&!p.pw){B.push(i);if(g['c'+p.k]>0&&!p.lock)N.push(i)}}
@@ -370,7 +371,7 @@ class Engine{
   if(A.pw&&B.pw){const s=[A.pw,B.pw].map(x=>x==='v'?'h':x).sort().join('');A.on=B.on=1;
    const ev=this.ev('clear');for(const[p,i]of[[A,b],[B,a]]){this.p[i]=null;ev.rm.push({id:p.id,i,pw:1});this.wet(i,ev)}yield ev;
    if(s==='gg')q=[{i:b,k:'*'}];
-   else if(s.includes('g')){const w=A.pw==='g'?B.pw:A.pw,k=this.common(),L=[];this.p.forEach((p,i)=>{if(p&&!p.pw&&!p.lock&&p.k===k){this.got('c'+k,i,ev);p.pw=w==='h'||w==='v'?(this.rnd()<.5?'h':'v'):w;p.on=1;L.push(i);q.push({i,k:p.pw,p})}});yield{t:'convert',L,from:b,got:ev.got.filter(x=>L.includes(x[1]))}}
+   else if(s.includes('g')){const w=A.pw==='g'?B.pw:A.pw,k=this.common(),L=[];this.p.forEach((p,i)=>{if(p&&!p.pw&&p.k===k){if(p.lock){if(p.lock===2)this.cut=1;this.got(p.lock===2?'weed':'lock',i,ev);p.lock=0}this.got('c'+k,i,ev);p.pw=w==='h'||w==='v'?(this.rnd()<.5?'h':'v'):w;p.on=1;L.push(i);q.push({i,k:p.pw,p})}});yield{t:'convert',L,from:b,got:ev.got.filter(x=>L.includes(x[1]))}}
    else if(s==='hh')q=[{i:b,k:'x'}];else if(s==='bh')q=[{i:b,k:'X'}];else if(s==='bb')q=[{i:b,k:'B'}];
    else if(s==='pp')q=[{i:b,k:'p',n:3}];else q=[{i:b,k:'p',carry:A.pw==='p'?B.pw:A.pw}]}
   else{const G=this.match([b,a]);if(G.length&&!A.pw!==!B.pw)yield*this.groups(G);
@@ -419,7 +420,7 @@ const MAPS=[
 /* house */ '____.____ ___...___ __.....__ _......._ ......... ......... ......... ......... ...._.... ...._....'
 ].map(x=>x.split(' '));
 const TIPS={1:['Swap two tiles to get three the same in a row.'],2:['Make a square of four to get a plane. It flies off and clears a tile you need.','p'],3:['Get four in a row to make a tram. It clears a whole line.','h'],4:['Make a match next to a box to break it.'],5:['Make an L or T shape to get dynamite. Tap it to blow it up.','b'],6:['Get five in a row to make a city globe. Swap it with a tile to clear that colour.'],7:['Match tiles on top of the mud to clean it up.'],9:['Tiles behind a barrier are stuck. Match them to set them free.'],10:['Swap two power-ups together for a bigger bang.'],12:['Break the parcels. Each one has a free power-up inside!'],16:['Help the pilots down. Clear the tiles under them until they reach the bottom.'],22:['Cut the weeds by matching the tiles inside. Leave them too long and they spread!'],28:['A safe only opens when you match its colour next to it. Power-ups work too.']};
-const MOVES=[14,14,14,14,14,14,14,17,29,31,18,18,20,16,19,19,41,27,26,19,16,47,23,17,23,20,23,16,30,29,18,43,48,26,17,18,46,27,35,17,20,34,45,48,33,21,29,24,48,22,19,34,36,46,24,20,33,25,37,24];
+const MOVES=[14,14,14,10,13,14,12,11,21,17,14,13,12,10,12,10,22,15,14,12,10,22,12,10,11,11,16,12,18,16,10,23,22,15,16,11,22,14,19,13,11,18,23,32,16,11,17,17,21,15,10,18,20,19,16,13,21,16,18,17];
 const TUNED=60;
 /* adds obstacles to an outline: 1 crate  2 strapped crate  3 concrete  m mud  M deep mud  L behind a barrier */
 function dress(mask,n,R,nc){const H=mask.length,W=mask[0].length,g=mask.map(x=>[...x]),cx=(W-1)/2,cy=H/2+.5,edge=(r,c)=>c===mask[r].indexOf('.')||c===mask[r].lastIndexOf('.');
@@ -438,10 +439,10 @@ function dress(mask,n,R,nc){const H=mask.length,W=mask[0].length,g=mask.map(x=>[
   if(!ok&&n>20)put(mud(),pick([3,4,6]),12)}
  else if(n===11){const k=n%3;if(k===0||n%4===1)put(box(),pick([0,1,2,3,4,5]),n<30?12:16);if(k===1||n%4===2)put(mud(),pick([0,3,4,5,6]),18);if(k===2||n%5===0)put('L',pick([2,3,4,6]),6)}
  return g.map(x=>x.join(''))}
-function levelDef(n){const e=n>TUNED?21+(n-21)%(TUNED-20):n,R=rng(e*7919+13),M=MAPS.length,m0=e<=M?MAPS[e-1]:[...MAPS[(e*7)%M]].reverse(),nc=e<=6||(e%7===0&&e<40)?4:5,map=dress(m0,e,R,nc),s=map.join(''),g={},cnt=re=>(s.match(re)||[]).length;
+function levelDef(n){const e=n>TUNED?21+(n-21)%(TUNED-20):n,R=rng(e*7919+13),M=MAPS.length,m0=e<=M?MAPS[e-1]:[...MAPS[(e*7)%M]].reverse(),nc=e<=3?4:5,map=dress(m0,e,R,nc),s=map.join(''),g={},cnt=re=>(s.match(re)||[]).length;
  const box=cnt(/[123]/g),mud=cnt(/[mM]/g),lock=cnt(/L/g);if(box)g.box=box;if(mud)g.mud=mud;if(lock)g.lock=lock;for(const[k,re]of[['gift',/g/g],['item',/P/g],['weed',/W/g],['safe',/[5-9]/g]]){const v=cnt(re);if(v)g[k]=v}
- const cs=[...Array(nc).keys()].sort(()=>R()-.5),k=Object.keys(g).length,want=e===1?2:k===0?3:k===1?1:k===2?1:0;
- for(let j=0;j<want;j++)g['c'+cs[j]]=e===1?12:Math.round((k?14:20)+Math.min(e,50)*.3+R()*6);
+ const cs=[...Array(nc).keys()].sort(()=>R()-.5),k=Object.keys(g).length,want=e<=3?2:k===0?3:k===1?1:k===2?1:0;
+ for(let j=0;j<want;j++)g['c'+cs[j]]=e<=3?10+e:Math.round((k?20:25)+Math.min(e,50)*.35+R()*6);
  return{n,map,nc,goals:g,moves:MOVES[e-1]||25,want:TIPS[n]&&TIPS[n][1],hard:e>10&&e%8===0}}
 /*END*/
 </script>
