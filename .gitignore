@@ -6,3 +6,6 @@ key/
 *signing-key*
 build/
 __pycache__/
+play/.gradle/
+play/build/
+play/app/build/

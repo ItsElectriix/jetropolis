@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- only the saved game is backed up and moved to a new phone -->
+<data-extraction-rules>
+  <cloud-backup><include domain="sharedpref" path="save.xml"/></cloud-backup>
+  <device-transfer><include domain="sharedpref" path="save.xml"/></device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,25 @@
+name: Google Play build
+on:
+  push:
+    branches: [play-store]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+      - name: Build
+        run: cd play && gradle --no-daemon bundleRelease assembleDebug lintRelease 2>&1 | tee ../log.txt; exit ${PIPESTATUS[0]}
+      # the unsigned bundle and the build log go to a side branch; it is signed later with the private key, which is never on GitHub
+      - name: Hand over
+        if: always()
+        run: |
+          mkdir /tmp/o && cp log.txt /tmp/o/ && cp play/app/build/outputs/bundle/release/*.aab play/app/build/outputs/apk/debug/*.apk play/app/build/reports/lint-results-release.txt /tmp/o/ 2>/dev/null || true
+          cd /tmp/o && git init -q -b play-build && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" play-build
