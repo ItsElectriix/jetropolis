@@ -1,0 +1,201 @@
++ O=/tmp/shots
++ mkdir -p /tmp/shots
++ adb install -r play/app/build/outputs/apk/debug/app-debug.apk
+Performing Streamed Install
+Success
++ adb logcat -c
++ adb shell wm size
+Physical size: 1080x2400
++ adb shell settings put secure immersive_mode_confirmations confirmed
++ adb shell am start -W -n jetropolis.game/app.jetropolis.city.Main
+Starting: Intent { cmp=jetropolis.game/app.jetropolis.city.Main }
+Status: ok
+LaunchState: COLD
+Activity: jetropolis.game/app.jetropolis.city.Main
+TotalTime: 7272
+WaitTime: 7289
+Complete
++ sleep 25
++ shot 1-start
++ adb exec-out screencap -p
++ where
++ grep -m1 -E 'topResumedActivity|mResumedActivity'
++ adb shell dumpsys activity activities
+    topResumedActivity=ActivityRecord{78119233 u0 jetropolis.game/app.jetropolis.city.Main t7}
++ python3 play/tap.py Done
+tapped Done
++ sleep 4
++ shot 2-name
++ adb exec-out screencap -p
++ python3 play/tap.py 'Start building'
+tapped Start building
++ sleep 6
++ shot 3-city
++ adb exec-out screencap -p
++ python3 play/tap.py Shop
+tapped Shop
++ sleep 3
++ python3 play/tap.py Coins
+tapped Coins
++ sleep 3
++ shot 4-coins
++ adb exec-out screencap -p
++ adb shell input keyevent 4
++ sleep 2
++ where
++ grep -m1 -E 'topResumedActivity|mResumedActivity'
++ adb shell dumpsys activity activities
+    topResumedActivity=ActivityRecord{78119233 u0 jetropolis.game/app.jetropolis.city.Main t7}
++ python3 play/tap.py 'Level 1'
+tapped Level 1
++ sleep 3
++ python3 play/tap.py Play
+tapped Play
++ sleep 5
++ shot 5-level
++ adb exec-out screencap -p
++ adb shell input keyevent 4
++ sleep 2
++ shot 6-paused
++ adb exec-out screencap -p
++ where
++ grep -m1 -E 'topResumedActivity|mResumedActivity'
++ adb shell dumpsys activity activities
+    topResumedActivity=ActivityRecord{78119233 u0 jetropolis.game/app.jetropolis.city.Main t7}
++ adb shell am force-stop jetropolis.game
++ adb shell am start -W -n jetropolis.game/app.jetropolis.city.Main
+Starting: Intent { cmp=jetropolis.game/app.jetropolis.city.Main }
+Status: ok
+LaunchState: COLD
+Activity: jetropolis.game/app.jetropolis.city.Main
+TotalTime: 3945
+WaitTime: 3946
+Complete
++ sleep 5
++ shot 7a
++ adb exec-out screencap -p
++ sleep 10
++ shot 7b
++ adb exec-out screencap -p
++ sleep 15
++ shot 7c
++ adb exec-out screencap -p
++ adb shell am force-stop jetropolis.game
++ adb shell am start -W -n jetropolis.game/app.jetropolis.city.Main
+Starting: Intent { cmp=jetropolis.game/app.jetropolis.city.Main }
+Status: ok
+LaunchState: COLD
+Activity: jetropolis.game/app.jetropolis.city.Main
+TotalTime: 1958
+WaitTime: 1982
+Complete
++ sleep 25
++ shot 7d
++ adb exec-out screencap -p
++ adb shell input keyevent 4
++ sleep 2
++ python3 play/tap.py 'Quit level'
+tapped Quit level
++ sleep 3
++ adb shell wm size 1856x2160
++ adb shell wm density 420
++ sleep 8
++ shot 8-fold-city
++ adb exec-out screencap -p
++ python3 play/tap.py 'Level 1'
+tapped Level 1
++ sleep 3
++ python3 play/tap.py Play
+tapped Play
++ sleep 6
++ shot 9-fold-level
++ adb exec-out screencap -p
++ adb shell wm size reset
++ adb shell wm density reset
++ adb shell input keyevent 4
++ sleep 2
++ python3 play/tap.py 'Quit level'
+tapped Quit level
++ sleep 4
++ python3 play/tap.py Settings
+tapped Settings
++ sleep 2
++ python3 play/tap.py 'Gift card'
+tapped Gift card
++ sleep 2
++ python3 play/tap.py '#box'
+tapped #box
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text JET-AQkJ
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text CQkJAAAB
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text QUFBQUFB
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text QUEBAAGs
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text 2_0_hkDL
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text y-KYo-TQ
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text _EyarvG9
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text EFXgQFBH
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text LQqtAQda
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text PGbbGB3c
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text Iwgmw_AV
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text YyKpsjpt
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text DJuIHMq5
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text l9msYuLc
++ sleep 2
++ for part in 'JET-AQkJ' 'CQkJAAAB' 'QUFBQUFB' 'QUEBAAGs' '2_0_hkDL' 'y-KYo-TQ' '_EyarvG9' 'EFXgQFBH' 'LQqtAQda' 'PGbbGB3c' 'Iwgmw_AV' 'YyKpsjpt' 'DJuIHMq5' 'l9msYuLc' 'Tqqi'
++ adb shell input text Tqqi
++ sleep 2
++ sleep 3
++ shot a-typed
++ adb exec-out screencap -p
++ python3 play/tap.py JET-AQkJCQkJAAABQUFBQUFBQUEBAAGs2_0_hkDLy-KYo-TQ_EyarvG9EFXgQFBHLQqtAQdaPGbbGB3cIwgmw_AVYyKpsjptDJuIHMq5l9msYuLcTqqi
+tapped JET-AQkJCQkJAAABQUFBQUFBQUEBAAGs2_0_hkDLy-KYo-TQ_EyarvG9EFXgQFBHLQqtAQdaPGbbGB3cIwgmw_AVYyKpsjptDJuIHMq5l9msYuLcTqqi
++ python3 play/tap.py 'Paste your code to get your power-ups. Each code works once.'
+tapped Paste your code to get your power-ups. Each code works once.
++ sleep 2
++ python3 play/tap.py Redeem
+tapped Redeem
++ sleep 3
++ shot a-gift
++ adb exec-out screencap -p
++ python3 play/tap.py 'This gift card is for a different player.'
+tapped This gift card is for a different player.
++ adb shell input keyevent 4
++ sleep 3
++ where
++ adb shell dumpsys activity activities
++ grep -m1 -E 'topResumedActivity|mResumedActivity'
+    topResumedActivity=ActivityRecord{234140700 u0 jetropolis.game/app.jetropolis.city.Main t9}
++ adb logcat -d
++ grep -E 'FATAL|AndroidRuntime|chromium.*(Error|error)|BillingClient' /tmp/shots/logcat.txt
++ head -40
++ grep -E 'chromium|Displayed|ANR|app.jetropolis' /tmp/shots/logcat.txt
++ tail -60
++ rm /tmp/shots/logcat.txt
++ true

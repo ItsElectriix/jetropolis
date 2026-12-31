@@ -1,0 +1,40 @@
+12-31 18:12:30.609  2220  2533 W BillingClient: Client is already in the process of connecting to billing service.
+12-31 18:12:30.629  2220  2533 W BillingClient: Reconnection failed with result: 5
+12-31 18:12:30.638  2220  2534 W BillingClient: Reconnection failed with result: 3
+12-31 18:12:31.634  2220  2533 W BillingClient: There was an exception while unbinding service!
+12-31 18:12:31.634  2220  2533 W BillingClient: java.lang.IllegalArgumentException: Service not registered: com.android.billingclient.api.zzbw@f9a9421
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:2040)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at android.app.ContextImpl.unbindService(ContextImpl.java:2271)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:953)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzbj(com.android.billingclient:billing@@8.3.0:1)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzbi(com.android.billingclient:billing@@8.3.0:10)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzr(com.android.billingclient:billing@@8.3.0:1)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.zzad.zza(Unknown Source:4)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.google.android.gms.internal.play_billing.zzu.zza(com.android.billingclient:billing@@8.3.0:4)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzaz(com.android.billingclient:billing@@8.3.0:2)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzbl(com.android.billingclient:billing@@8.3.0:5)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzt(com.android.billingclient:billing@@8.3.0:1)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at com.android.billingclient.api.zzbf.call(Unknown Source:6)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-31 18:12:31.634  2220  2533 W BillingClient: 	at java.lang.Thread.run(Thread.java:1119)
+12-31 18:12:31.641  2220  2534 W BillingClient: Client is already in the process of connecting to billing service.
+12-31 18:12:31.642  2220  2534 W BillingClient: Reconnection failed with result: 5
+12-31 18:12:31.657  2220  2533 W BillingClient: Reconnection failed with result: 3
+12-31 18:12:33.654  2220  2534 W BillingClient: There was an exception while unbinding service!
+12-31 18:12:33.654  2220  2534 W BillingClient: java.lang.IllegalArgumentException: Service not registered: com.android.billingclient.api.zzbw@8341f34
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:2040)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at android.app.ContextImpl.unbindService(ContextImpl.java:2271)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:953)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzbj(com.android.billingclient:billing@@8.3.0:1)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzbi(com.android.billingclient:billing@@8.3.0:10)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzr(com.android.billingclient:billing@@8.3.0:1)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.zzad.zza(Unknown Source:4)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.google.android.gms.internal.play_billing.zzu.zza(com.android.billingclient:billing@@8.3.0:4)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzaz(com.android.billingclient:billing@@8.3.0:2)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzbl(com.android.billingclient:billing@@8.3.0:5)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.BillingClientImpl.zzap(Unknown Source:2)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at com.android.billingclient.api.zzbm.call(com.android.billingclient:billing@@8.3.0:1)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+12-31 18:12:33.654  2220  2534 W BillingClient: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
