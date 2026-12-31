@@ -1,0 +1,16 @@
+#!/bin/bash
+# starts the game on a virtual phone, plays a few taps and takes pictures
+set -x; O=$1; mkdir -p $O
+adb install -r play/app/build/outputs/apk/debug/app-debug.apk
+adb logcat -c; adb shell wm size; adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell am start -W -n app.jetropolis.city/.Main; sleep 25
+shot(){ adb exec-out screencap -p > $O/$1.png; }
+where(){ adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; }
+shot 1-start; where
+python3 play/tap.py "Done"; sleep 4; shot 2-name
+python3 play/tap.py "Start building"; sleep 6; shot 3-city
+python3 play/tap.py "Shop"; sleep 3; python3 play/tap.py "Coins"; sleep 3; shot 4-coins
+adb shell input keyevent 4; sleep 2; shot 5-back; where
+adb shell am force-stop app.jetropolis.city; adb shell am start -W -n app.jetropolis.city/.Main; sleep 10; shot 6-restart
+adb shell input keyevent 4; sleep 3; where
+adb logcat -d > $O/logcat.txt; grep -E 'FATAL|AndroidRuntime|chromium.*(Error|error)|BillingClient' $O/logcat.txt | head -40 > $O/problems.txt; rm $O/logcat.txt; true

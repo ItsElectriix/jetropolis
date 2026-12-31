@@ -15,11 +15,27 @@ jobs:
         with: { gradle-version: '8.13' }
       - name: Build
         run: cd play && gradle --no-daemon bundleRelease assembleDebug lintRelease 2>&1 | tee ../log.txt; exit ${PIPESTATUS[0]}
+      - name: Let the virtual phone run at full speed
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Try it on a virtual phone
+        continue-on-error: true
+        timeout-minutes: 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: bash play/emu.sh /tmp/shots 2>&1 | tee /tmp/emu.txt
       # the unsigned bundle and the build log go to a side branch; it is signed later with the private key, which is never on GitHub
       - name: Hand over
         if: always()
         run: |
           mkdir /tmp/o && cp log.txt /tmp/o/ && cp play/app/build/outputs/bundle/release/*.aab play/app/build/outputs/apk/debug/*.apk play/app/build/reports/lint-results-release.txt /tmp/o/ 2>/dev/null || true
+          cp /tmp/shots/* /tmp/emu.txt /tmp/o/ 2>/dev/null || true
           cd /tmp/o && git init -q -b play-build && git add -A
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" play-build
