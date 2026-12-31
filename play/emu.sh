@@ -11,6 +11,6 @@ python3 play/tap.py "Done"; sleep 4; shot 2-name
 python3 play/tap.py "Start building"; sleep 6; shot 3-city
 python3 play/tap.py "Shop"; sleep 3; python3 play/tap.py "Coins"; sleep 3; shot 4-coins
 adb shell input keyevent 4; sleep 2; where; python3 play/tap.py "Level 1"; sleep 3; python3 play/tap.py "Play"; sleep 5; shot 5-level; adb shell input keyevent 4; sleep 2; shot 6-paused; where
-adb shell am force-stop app.jetropolis.city; adb shell am start -W -n app.jetropolis.city/.Main; sleep 10; shot 7-restart
+adb shell am force-stop app.jetropolis.city; adb shell am start -W -n app.jetropolis.city/.Main; sleep 5; shot 7a; sleep 10; shot 7b; sleep 15; shot 7c; adb shell am force-stop app.jetropolis.city; adb shell am start -W -n app.jetropolis.city/.Main; sleep 25; shot 7d
 adb shell input keyevent 4; sleep 3; where
-adb logcat -d > $O/logcat.txt; grep -E 'FATAL|AndroidRuntime|chromium.*(Error|error)|BillingClient' $O/logcat.txt | head -40 > $O/problems.txt; rm $O/logcat.txt; true
+adb logcat -d > $O/logcat.txt; grep -E 'FATAL|AndroidRuntime|chromium.*(Error|error)|BillingClient' $O/logcat.txt | head -40 > $O/problems.txt; grep -E 'chromium|Displayed|ANR|app.jetropolis' $O/logcat.txt | tail -60 > $O/last.txt; rm $O/logcat.txt; true
