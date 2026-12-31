@@ -1,0 +1,43 @@
+APP NAME (30 max)
+Jetropolis: Match 3 City
+
+SHORT DESCRIPTION (80 max)
+Match tiles, win stars and build your own city, one plot at a time. No adverts.
+
+FULL DESCRIPTION
+Match three, win stars and build a city that's all yours.
+
+Jetropolis is a bright match-3 puzzle game with a whole city to design. Beat levels to earn stars, then choose what goes on every plot: glass towers, castles, art galleries, parks, lakes, an airport and lots more.
+
+BIG POWER-UPS
+- Match four in a square to launch a plane that flies to something in your way
+- Match four in a row for a tram that clears a whole line
+- Make an L or T for dynamite
+- Match five in a row for a city globe that clears a whole colour
+- Swap two power-ups together for an even bigger bang
+
+A CITY THAT'S YOURS
+- More than 40 buildings, from modern to old to artistic
+- Plants, ponds and free plain land like grass, sand and water
+- Grow your city one plot at a time, in any direction
+- Join matching plots to make big lakes and parks
+- Traffic drives round your roads, and the whole city changes with the seasons
+
+60 LEVELS, THEN MORE
+- Boards in lots of different shapes
+- Break boxes, open safes, cut weeds, free tiles behind barriers and help pilots land
+- Three easy levels to start, then it keeps getting harder
+
+MAKE IT YOUR OWN
+- Create a helper who gives you tips and helps you build
+- Change the shape and colour of every tile
+
+No adverts. No sign-in. Play offline.
+
+Jetropolis is free to play. You can earn coins by winning levels, and there are optional coin packs to buy with real money.
+
+WHAT'S NEW
+The first Google Play version of Jetropolis.
+
+CATEGORY: Game > Puzzle
+PRIVACY POLICY LINK: https://github.com/ItsElectriix/jetropolis/blob/play-store/PRIVACY.md

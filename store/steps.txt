@@ -1,0 +1,39 @@
+PUTTING JETROPOLIS ON GOOGLE PLAY
+
+1. SIGN IN DETAILS
+Jetropolis has no login, so take out the username and password you added.
+If you keep "Yes" (because the game sells coins), use this note instead:
+  "There is no login. Everything opens straight away. Coin packs are optional; coins can also be earned by winning levels, so nothing is locked behind payment."
+If it won't save without a username and password, choose "No".
+
+2. UPLOAD THE APP
+Test and release > Testing > Closed testing > create a release > upload Jetropolis-play.aab
+Let Google manage the app signing key when it asks.
+
+3. STORE LISTING
+Copy the text from listing.txt. Upload icon-512.png, banner-1024x500.png and phone-1 to phone-6.
+
+4. FORMS
+Privacy policy: use the link in listing.txt
+Adverts: No
+Data safety: no data collected or shared
+Target age: 13 and over
+Content rating: puzzle game, no violence, no chat. Say YES to selling digital things for money.
+Not a news, health, government or finance app.
+
+5. COIN PACKS
+Set up a payments profile first, so Google can pay you.
+Then Monetise > Products > One-time products. The ids must match exactly:
+  coins_1000    1,000 coins     GBP 0.99
+  coins_2500    2,500 coins     GBP 1.99
+  coins_7000    7,000 coins     GBP 4.99
+  coins_16000   16,000 coins    GBP 9.99
+Make each one active. Add your own email as a licence tester so you can test buying without being charged.
+
+6. TESTERS
+Personal accounts made after 13 November 2023 need at least 12 testers, signed up for 14 days in a row.
+Ask about 20 people in case some drop out. After that you can apply to go public.
+
+IMPORTANT
+Anyone with the GitHub version must uninstall it before installing from Google Play. That wipes their city.
+Keep your signing key safe. You need it for every update.
