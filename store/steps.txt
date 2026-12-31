@@ -35,5 +35,5 @@ Personal accounts made after 13 November 2023 need at least 12 testers, signed u
 Ask about 20 people in case some drop out. After that you can apply to go public.
 
 IMPORTANT
-Anyone with the GitHub version must uninstall it before installing from Google Play. That wipes their city.
+The Google Play version is a separate app (jetropolis.game), so it can sit next to the GitHub version. Cities do not carry over between the two.
 Keep your signing key safe. You need it for every update.

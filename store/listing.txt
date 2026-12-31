@@ -40,4 +40,4 @@ WHAT'S NEW
 The first Google Play version of Jetropolis.
 
 CATEGORY: Game > Puzzle
-PRIVACY POLICY LINK: https://github.com/ItsElectriix/jetropolis/blob/play-store/PRIVACY.md
+PRIVACY POLICY LINK: https://itselectriix.github.io/jetropolis/privacy-policy.html

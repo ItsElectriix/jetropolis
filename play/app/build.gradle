@@ -4,7 +4,7 @@ android {
   namespace 'app.jetropolis.city'
   compileSdk 36
   defaultConfig {
-    applicationId 'app.jetropolis.city'
+    applicationId 'jetropolis.game'
     minSdk 24
     targetSdk 36
     versionCode v.code
