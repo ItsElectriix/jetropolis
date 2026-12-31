@@ -6,6 +6,10 @@ An ad-free match-3 game for Android where you build your own city. Match suitcas
 
 Needs Android 7 or newer, with an up-to-date Android System WebView.
 
+## Privacy policy
+
+The game has no accounts, no ads and no tracking. Read the [Jetropolis privacy policy](https://itselectriix.github.io/jetropolis/privacy-policy.html).
+
 ## How updates work
 
 The app reads `version.json` each time it opens.
