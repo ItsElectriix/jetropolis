@@ -461,7 +461,7 @@ const P3=(x,y,z=0)=>sx(x,y).toFixed(1)+' '+(sy(x,y)-z*KZ).toFixed(1);
 /* draws something at its normal size and shape, whatever the stretch */
 const plain=f=>{const o=[KX,KY,KZ,NX,NY];KX=KY=KZ=NX=NY=1;const h=f();[KX,KY,KZ,NX,NY]=o;return h};
 const pg=(a,f,e='')=>`<path d="M${a.map(q=>P3(...q)).join('L')}z" fill="${f}" ${e}/>`;
-const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
+const r=(x,y,w,h,f,q=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q||0}" fill="${f}" ${e}/>`;
 const pa=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
 const ci=(x,y,q,f,e='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${e}/>`;
 const el=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
